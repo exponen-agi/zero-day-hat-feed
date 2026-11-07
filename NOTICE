@@ -1,0 +1,20 @@
+zero-day-hat-feed
+Copyright (c) 2026 Exponential Growth with AGI
+
+This repository's own content is licensed under the MIT License (see LICENSE).
+
+Upstream sources
+----------------
+Overlays and rules in this repository are written by people (some drafted by an LLM and
+then reviewed) from public advisory data. They link to upstream records as evidence and
+do not copy those records. Upstream sources include:
+
+  - OSV (Open Source Vulnerabilities)
+  - GitHub Advisory Database
+  - CISA Known Exploited Vulnerabilities (KEV) catalog
+  - NVD (National Vulnerability Database)
+
+Each upstream source has its own terms of use and license. Those terms must be checked
+and respected by anyone who reuses upstream data. This repository does not restate or
+alter them, and nothing here grants rights to upstream content. Names of upstream
+projects and services are used only to identify them.

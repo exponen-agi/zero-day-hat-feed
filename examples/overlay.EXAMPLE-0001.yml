@@ -1,0 +1,40 @@
+# EXAMPLE ONLY. This file is not real advisory data.
+# EXAMPLE-0001 and the package below do not exist. It shows the overlay format described
+# in docs/overlay-format.md. Real overlays never carry this header and never live in
+# examples/.
+schema_version: 1
+id: EXAMPLE-0001
+aliases: []
+packages:
+  - ecosystem: npm
+    name: example-package
+affected_symbols:
+  - package: example-package
+    symbol: parseConfig
+    kind: function
+    note: Fictional. Shows where a symbol-level note goes.
+exploit_conditions:
+  - Fictional condition. The function is called with untrusted input and the strict option is off.
+runtime_indicators:
+  - kind: library
+    value: example-package
+    note: Fictional. The library is loaded in the process.
+exploit_status: unknown
+fix:
+  summary: Fictional. Upgrade to the first fixed version.
+  min_fixed_versions:
+    - ecosystem: npm
+      name: example-package
+      version: 0.0.0
+  mitigations:
+    - Fictional. Turn the strict option on.
+evidence:
+  - url: https://example.com/advisories/EXAMPLE-0001
+    title: Placeholder evidence link for the example
+    retrieved: 2026-11-07
+tier: warm
+provenance:
+  drafted_by: human
+  reviewed_by: [example-reviewer]
+  reviewed_on: 2026-11-07
+updated: 2026-11-07

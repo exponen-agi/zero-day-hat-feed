@@ -1,0 +1,23 @@
+name: Rule request
+description: Propose a detection rule (draft format v0).
+labels: ["rule"]
+body:
+  - type: input
+    id: advisory_ids
+    attributes:
+      label: Related advisory IDs
+      description: Upstream IDs the rule relates to, if any.
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What should the rule detect
+      description: Package, symbol or configuration, and the condition that makes it exploitable.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence links
+      description: One URL per line. Only links you opened.
+    validations:
+      required: true

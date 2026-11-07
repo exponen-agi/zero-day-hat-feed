@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem (feed poisoning, release integrity)
+    url: https://github.com/exponen-agi/zero-day-hat-feed/security/advisories/new
+    about: Use private reporting. Do not open a public issue.
+  - name: Engine or MCP server issues
+    url: https://github.com/exponen-agi/zero-day-hat/issues
+    about: Problems with the Zero-Day Hat engine belong in the main repository.
