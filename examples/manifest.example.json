@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "feed_version": "0.0.0-example",
+  "generated_at": "2026-11-07T00:00:00Z",
+  "min_engine_version": "0.0.0",
+  "tiers": { "hot": 0, "warm": 1, "cold": 0 },
+  "files": [
+    {
+      "path": "overlays/example-0001.yml",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "bytes": 0,
+      "tier": "warm"
+    }
+  ],
+  "sources": [
+    {
+      "name": "example-source",
+      "url": "https://example.com/",
+      "retrieved_at": "2026-11-07T00:00:00Z"
+    }
+  ],
+  "bundle_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+}

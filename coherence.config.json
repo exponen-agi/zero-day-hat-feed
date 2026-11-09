@@ -1,0 +1,62 @@
+{
+  "_doc": "doc-coherence registry. Declares the single canonical owner of each fact/term so docs can POINT to it instead of restating it (CLAUDE.md \u00a78 'pointers, not copies'). Run `node scripts/check-doc-coherence.js` to enforce. Schema: docs/doc-coherence.md.",
+  "include": [
+    "**/*.md"
+  ],
+  "ignore": [
+    "node_modules/**",
+    ".git/**",
+    "dist/**",
+    "build/**",
+    ".next/**",
+    "**/CHANGELOG.md"
+  ],
+  "generated": [
+    ".claude/skills/**",
+    ".cursor/skills/**",
+    ".github/skills/**"
+  ],
+  "authorityOrder": [
+    ".specify/memory/constitution.md",
+    "README.md",
+    "AGENTS.md",
+    "intent/INTENT.md",
+    "docs/README.md"
+  ],
+  "tiebreak": "codeowners",
+  "facts": [
+    {
+      "id": "release-verification",
+      "title": "How to verify a signed release (cosign keyless command)",
+      "owner": "README.md#verify-a-release",
+      "rule": "owner-only",
+      "markers": [
+        "--certificate-oidc-issuer https://token.actions.githubusercontent.com"
+      ],
+      "allow": [],
+      "note": "Other docs link to the README section instead of repeating the command."
+    },
+    {
+      "id": "tier-thresholds",
+      "title": "Tier promote/demote rules",
+      "owner": "docs/tiers.md#promote-and-demote-rules-illustrative",
+      "rule": "owner-only",
+      "markers": [
+        "Demote hot to warm after a sustained period"
+      ],
+      "allow": [],
+      "note": "Thresholds are TBD and owned by docs/tiers.md."
+    },
+    {
+      "id": "overlay-fields",
+      "title": "Overlay field reference",
+      "owner": "docs/overlay-format.md#field-reference",
+      "rule": "owner-only",
+      "markers": [
+        "`min_fixed_versions` is a list of `{ecosystem, name, version}`"
+      ],
+      "allow": [],
+      "note": "Field definitions live only in docs/overlay-format.md."
+    }
+  ]
+}

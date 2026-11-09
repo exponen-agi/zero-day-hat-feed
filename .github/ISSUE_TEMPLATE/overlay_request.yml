@@ -1,0 +1,30 @@
+name: Overlay request
+description: Ask for, or propose, an overlay for one advisory.
+labels: ["overlay"]
+body:
+  - type: input
+    id: advisory_id
+    attributes:
+      label: Advisory ID
+      description: The upstream primary ID as published (for example a GHSA or CVE ID). Do not guess.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence links
+      description: One URL per line. Only links you opened.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What the overlay should add
+      description: Affected symbols, exploit conditions, runtime indicators, fix guidance. Mark anything unverified.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Checks
+      options:
+        - label: I am not pasting upstream advisory text wholesale.
+          required: true

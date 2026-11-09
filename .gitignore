@@ -1,0 +1,22 @@
+# Generated bundles are build artifacts. They go in signed releases, never in git.
+dist/
+*.tar.gz
+manifest.json
+!examples/manifest.example.json
+
+# Signing outputs
+*.sig
+*.pem
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Node
+node_modules/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
