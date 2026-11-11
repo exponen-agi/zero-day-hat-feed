@@ -11,6 +11,8 @@ This repo is the published knowledge for [Zero-Day Hat](https://github.com/expon
 Its purpose is in [`intent/INTENT.md`](intent/INTENT.md). Product-level intent lives in the
 main repo and wins on product questions.
 
+**Resuming work? Start at [`intent/NEXT.md`](intent/NEXT.md).** It is the ordered list of next steps.
+
 ---
 
 ## 0. Non-negotiables

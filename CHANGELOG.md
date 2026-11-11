@@ -8,6 +8,7 @@ All notable changes to this repository are documented here. The format is based 
 
 ### Added
 
+- `intent/NEXT.md`: the ordered next steps for this repo.
 - Repository scaffolding: layout, data format docs, example overlay and manifest.
 - `scripts/build_bundle.py` and `scripts/check_evidence.py`, with unit tests.
 - Validation and signed-release GitHub Actions workflows.
