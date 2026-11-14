@@ -6,7 +6,8 @@ by overlays and rules (top-level keys, block lists, flow lists), not a YAML pars
 structural validation is done by JSON Schema in CI.
 
 Rules:
-  1. Every file needs at least one evidence entry with an http(s) URL.
+  1. Every overlay, and every rule in a rule pack, needs at least one evidence entry
+     with an http(s) URL.
   2. An overlay with tier "hot" and provenance.drafted_by "llm" needs a non-empty
      provenance.reviewed_by.
 
@@ -68,12 +69,36 @@ def nested_value(body: list[str], key: str) -> tuple[str, list[str]]:
     return "", []
 
 
+def rule_items(body: list[str]) -> list[str]:
+    """Split the body of `rules:` into one text block per rule."""
+    items: list[list[str]] = []
+    indent: int | None = None
+    for line in body:
+        this = len(line) - len(line.lstrip())
+        if line.lstrip().startswith("- ") and (indent is None or this == indent):
+            indent = this
+            items.append([])
+        if items:
+            items[-1].append(line)
+    return ["\n".join(i) for i in items]
+
+
 def check_text(text: str, label: str, is_overlay: bool) -> list[str]:
     problems: list[str] = []
     sections = top_level_sections(text)
-    evidence_body = sections.get("evidence", ("", []))[1]
-    if not URL_RE.search("\n".join(evidence_body)):
-        problems.append(f"{label}: no evidence entry with an http(s) url")
+    if "rules" in sections and "evidence" not in sections:
+        # A rule pack carries evidence on each rule, not at the top level.
+        rules = rule_items(sections["rules"][1])
+        if not rules:
+            problems.append(f"{label}: rule pack has no rules")
+        for n, rule in enumerate(rules, 1):
+            _, _, after = rule.partition("evidence:")
+            if not URL_RE.search(after):
+                problems.append(f"{label}: rule {n} has no evidence entry with an http(s) url")
+    else:
+        evidence_body = sections.get("evidence", ("", []))[1]
+        if not URL_RE.search("\n".join(evidence_body)):
+            problems.append(f"{label}: no evidence entry with an http(s) url")
     if is_overlay:
         tier = sections.get("tier", ("", []))[0]
         prov = sections.get("provenance", ("", []))[1]

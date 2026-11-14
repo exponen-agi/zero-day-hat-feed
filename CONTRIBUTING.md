@@ -33,6 +33,7 @@ characters, body explains why.
 ```sh
 python3 -m unittest discover -s tests -v
 python3 scripts/check_evidence.py overlays rules
+python3 scripts/check_evidence_urls.py overlays rules
 node scripts/check-doc-coherence.js --strict
 ```
 
