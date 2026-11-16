@@ -1,0 +1,46 @@
+schema_version: 1
+id: GHSA-v98v-ff95-f3cp
+aliases:
+  - CVE-2025-68613
+packages:
+  - ecosystem: npm
+    name: "n8n"
+affected_symbols: []
+exploit_conditions:
+  - "An n8n instance in the affected version range is running."
+  - "The attacker has an authenticated account that can create or edit workflows."
+  - "A crafted expression in a workflow then runs code with the rights of the n8n process."
+runtime_indicators:
+  - kind: library
+    value: "n8n"
+    note: "Installed at an affected version and running as a server."
+exploit_status: exploited_in_wild
+fix:
+  summary: "Upgrade n8n to a fixed version."
+  min_fixed_versions:
+    - ecosystem: npm
+      name: "n8n"
+      version: "1.120.4"
+    - ecosystem: npm
+      name: "n8n"
+      version: "1.121.1"
+  mitigations:
+    - "Allow only fully trusted users to create and edit workflows."
+    - "Run n8n with restricted operating system privileges and network access."
+    - "The vendor says these reduce the risk and do not remove it."
+evidence:
+  - url: https://osv.dev/vulnerability/GHSA-v98v-ff95-f3cp
+    title: "OSV record GHSA-v98v-ff95-f3cp"
+    retrieved: 2026-11-14
+  - url: https://raw.githubusercontent.com/github/advisory-database/main/advisories/github-reviewed/2025/12/GHSA-v98v-ff95-f3cp/GHSA-v98v-ff95-f3cp.json
+    title: "GitHub Advisory Database record GHSA-v98v-ff95-f3cp (raw JSON)"
+    retrieved: 2026-11-14
+  - url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+    title: "CISA Known Exploited Vulnerabilities catalog (JSON feed), entry for CVE-2025-68613"
+    retrieved: 2026-11-14
+tier: warm
+provenance:
+  drafted_by: llm
+  reviewed_by: []
+  reviewed_on: null
+updated: 2026-11-14

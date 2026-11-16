@@ -1,8 +1,9 @@
 # Rule pack format
 
-**Draft v0.** This format is a proposal and will change. The authoritative schema, once it
-exists, is owned by the main repository and synced into [`schemas/`](../schemas/README.md).
-Do not build tooling on this document alone.
+**Draft v0.** This format is a proposal and will change. The authoritative schema is
+`rule.schema.json`, also draft v0. It is owned by the main repository and synced into
+[`schemas/`](../schemas/README.md). Where this document and the schema differ, the schema
+wins.
 
 A rule pack is a YAML file in `rules/` holding reviewed detection rules. A rule says how to
 recognise, in a repository or a running system, the condition an advisory describes. Rules

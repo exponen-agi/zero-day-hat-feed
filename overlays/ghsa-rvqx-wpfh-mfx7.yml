@@ -1,0 +1,52 @@
+schema_version: 1
+id: GHSA-rvqx-wpfh-mfx7
+aliases:
+  - CVE-2025-3248
+  - PYSEC-2025-36
+  - PYSEC-2026-380
+packages:
+  - ecosystem: PyPI
+    name: "langflow"
+  - ecosystem: PyPI
+    name: "langflow-base"
+affected_symbols:
+  - package: "langflow"
+    symbol: "/api/v1/validate/code"
+    kind: endpoint
+    note: "Named in the advisory and in the KEV entry as the endpoint that runs submitted code."
+exploit_conditions:
+  - "A Langflow server older than the fixed version is running."
+  - "An attacker can reach its HTTP API over the network. No login is needed."
+runtime_indicators:
+  - kind: library
+    value: "langflow"
+    note: "Installed below the fixed version and serving HTTP."
+  - kind: library
+    value: "langflow-base"
+    note: "Installed below the fixed version and serving HTTP."
+exploit_status: exploited_in_wild
+fix:
+  summary: "Upgrade langflow to 1.3.0 or later, or langflow-base to 0.3.0 or later."
+  min_fixed_versions:
+    - ecosystem: PyPI
+      name: "langflow"
+      version: "1.3.0"
+    - ecosystem: PyPI
+      name: "langflow-base"
+      version: "0.3.0"
+evidence:
+  - url: https://osv.dev/vulnerability/GHSA-rvqx-wpfh-mfx7
+    title: "OSV record GHSA-rvqx-wpfh-mfx7"
+    retrieved: 2026-11-14
+  - url: https://raw.githubusercontent.com/github/advisory-database/main/advisories/github-reviewed/2025/06/GHSA-rvqx-wpfh-mfx7/GHSA-rvqx-wpfh-mfx7.json
+    title: "GitHub Advisory Database record GHSA-rvqx-wpfh-mfx7 (raw JSON)"
+    retrieved: 2026-11-14
+  - url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+    title: "CISA Known Exploited Vulnerabilities catalog (JSON feed), entry for CVE-2025-3248"
+    retrieved: 2026-11-14
+tier: warm
+provenance:
+  drafted_by: llm
+  reviewed_by: []
+  reviewed_on: null
+updated: 2026-11-14

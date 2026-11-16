@@ -13,5 +13,6 @@ scripts/sync-schemas.sh --from ../zero-day-hat
 scripts/sync-schemas.sh --tag <tag>
 ```
 
-Planned: no tag exists yet. Until the main repository publishes schemas, this directory
-holds only this file and the validation workflow skips schema checks.
+The files here were last synced from a local checkout of the main repository on 2026-11-14.
+No tag exists there yet, so the copy is not pinned and nothing detects drift (F-06 in
+[`intent/NEXT.md`](../intent/NEXT.md)).

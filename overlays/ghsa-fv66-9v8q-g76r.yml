@@ -1,0 +1,77 @@
+schema_version: 1
+id: GHSA-fv66-9v8q-g76r
+aliases:
+  - CVE-2025-55182
+packages:
+  - ecosystem: npm
+    name: "react-server-dom-webpack"
+  - ecosystem: npm
+    name: "react-server-dom-turbopack"
+  - ecosystem: npm
+    name: "react-server-dom-parcel"
+affected_symbols: []
+exploit_conditions:
+  - "The application runs React code on a server and uses a framework, bundler or bundler plugin that supports React Server Components."
+  - "An attacker can send HTTP requests to the server. No authentication is needed."
+  - "Defining no Server Functions is not a defence. The vendor says an app that supports React Server Components may still be exposed."
+  - "The vulnerable packages often arrive through a framework. The vendor names next, react-router, waku, @parcel/rsc, @vitejs/plugin-rsc and rwsdk as affected."
+runtime_indicators:
+  - kind: library
+    value: "react-server-dom-webpack"
+    note: "Installed at an affected 19.0, 19.1 or 19.2 version in a server-side build."
+  - kind: library
+    value: "react-server-dom-turbopack"
+    note: "Installed at an affected 19.0, 19.1 or 19.2 version in a server-side build."
+  - kind: library
+    value: "react-server-dom-parcel"
+    note: "Installed at an affected 19.0, 19.1 or 19.2 version in a server-side build."
+exploit_status: exploited_in_wild
+fix:
+  summary: "Upgrade the react-server-dom-* package in use to the fixed version on its release line. If it comes in through a framework, follow that framework's upgrade instructions."
+  min_fixed_versions:
+    - ecosystem: npm
+      name: "react-server-dom-webpack"
+      version: "19.0.1"
+    - ecosystem: npm
+      name: "react-server-dom-webpack"
+      version: "19.1.2"
+    - ecosystem: npm
+      name: "react-server-dom-webpack"
+      version: "19.2.1"
+    - ecosystem: npm
+      name: "react-server-dom-turbopack"
+      version: "19.0.1"
+    - ecosystem: npm
+      name: "react-server-dom-turbopack"
+      version: "19.1.2"
+    - ecosystem: npm
+      name: "react-server-dom-turbopack"
+      version: "19.2.1"
+    - ecosystem: npm
+      name: "react-server-dom-parcel"
+      version: "19.0.1"
+    - ecosystem: npm
+      name: "react-server-dom-parcel"
+      version: "19.1.2"
+    - ecosystem: npm
+      name: "react-server-dom-parcel"
+      version: "19.2.1"
+evidence:
+  - url: https://osv.dev/vulnerability/GHSA-fv66-9v8q-g76r
+    title: "OSV record GHSA-fv66-9v8q-g76r"
+    retrieved: 2026-11-14
+  - url: https://raw.githubusercontent.com/github/advisory-database/main/advisories/github-reviewed/2025/12/GHSA-fv66-9v8q-g76r/GHSA-fv66-9v8q-g76r.json
+    title: "GitHub Advisory Database record GHSA-fv66-9v8q-g76r (raw JSON)"
+    retrieved: 2026-11-14
+  - url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+    title: "CISA Known Exploited Vulnerabilities catalog (JSON feed), entry for CVE-2025-55182"
+    retrieved: 2026-11-14
+  - url: https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components
+    title: "React blog: Critical Security Vulnerability in React Server Components"
+    retrieved: 2026-11-14
+tier: warm
+provenance:
+  drafted_by: llm
+  reviewed_by: []
+  reviewed_on: null
+updated: 2026-11-14

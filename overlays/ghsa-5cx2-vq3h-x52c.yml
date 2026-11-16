@@ -1,0 +1,48 @@
+schema_version: 1
+id: GHSA-5cx2-vq3h-x52c
+aliases:
+  - CVE-2023-27524
+  - BIT-superset-2023-27524
+  - PYSEC-2026-1161
+packages:
+  - ecosystem: PyPI
+    name: "apache-superset"
+affected_symbols:
+  - package: "apache-superset"
+    symbol: "SECRET_KEY"
+    kind: config
+    note: "Installations that kept the default value are the affected ones."
+exploit_conditions:
+  - "A Superset version below the fix is running."
+  - "SECRET_KEY was left at the default value instead of being changed as the installation instructions say."
+  - "An attacker who can reach the web interface can then authenticate without valid credentials."
+  - "Installations that changed SECRET_KEY are not affected."
+runtime_indicators:
+  - kind: library
+    value: "apache-superset"
+    note: "Running as a web application at a version below the fix."
+exploit_status: exploited_in_wild
+fix:
+  summary: "Upgrade apache-superset to 2.1.0 or later, and set SECRET_KEY to your own secret value."
+  min_fixed_versions:
+    - ecosystem: PyPI
+      name: "apache-superset"
+      version: "2.1.0"
+  mitigations:
+    - "Set SECRET_KEY to a value that is not the default."
+evidence:
+  - url: https://osv.dev/vulnerability/GHSA-5cx2-vq3h-x52c
+    title: "OSV record GHSA-5cx2-vq3h-x52c"
+    retrieved: 2026-11-14
+  - url: https://raw.githubusercontent.com/github/advisory-database/main/advisories/github-reviewed/2023/04/GHSA-5cx2-vq3h-x52c/GHSA-5cx2-vq3h-x52c.json
+    title: "GitHub Advisory Database record GHSA-5cx2-vq3h-x52c (raw JSON)"
+    retrieved: 2026-11-14
+  - url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+    title: "CISA Known Exploited Vulnerabilities catalog (JSON feed), entry for CVE-2023-27524"
+    retrieved: 2026-11-14
+tier: warm
+provenance:
+  drafted_by: llm
+  reviewed_by: []
+  reviewed_on: null
+updated: 2026-11-14

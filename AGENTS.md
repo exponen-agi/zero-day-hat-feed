@@ -50,6 +50,7 @@ main repo and wins on product questions.
 | Task | Command |
 | :-- | :-- |
 | Doc coherence gate | `node scripts/check-doc-coherence.js --strict` |
+| Evidence URL check (non-blocking in CI) | `python3 scripts/check_evidence_urls.py overlays rules` |
 
 Add validation commands here when the workflows that use them exist.
 

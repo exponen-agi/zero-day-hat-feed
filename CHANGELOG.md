@@ -8,6 +8,20 @@ All notable changes to this repository are documented here. The format is based 
 
 ### Added
 
+- The first eight overlays, for advisories in the CISA KEV catalog that affect npm or PyPI
+  packages. All are drafted by an LLM, unreviewed and in the warm tier until a person
+  reviews them.
+- `schemas/rule.schema.json` (draft v0), synced from the main repository, so rule packs
+  are validated in CI.
+- `scripts/check_evidence_urls.py`: a non-blocking check that evidence URLs are well formed
+  and reachable.
+- `NOTICE` now lists each upstream source with its data license and the page it was read on.
+
+### Fixed
+
+- `scripts/check_evidence.py` rejected every valid rule pack, because it looked for
+  evidence only at the top level. It now checks the evidence of each rule.
+
 - `intent/NEXT.md`: the ordered next steps for this repo.
 - Repository scaffolding: layout, data format docs, example overlay and manifest.
 - `scripts/build_bundle.py` and `scripts/check_evidence.py`, with unit tests.

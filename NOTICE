@@ -7,14 +7,59 @@ Upstream sources
 ----------------
 Overlays and rules in this repository are written by people (some drafted by an LLM and
 then reviewed) from public advisory data. They link to upstream records as evidence and
-do not copy those records. Upstream sources include:
+do not copy those records. They do restate a few facts from them: advisory IDs and
+aliases, package names, fixed versions and exploit status.
 
-  - OSV (Open Source Vulnerabilities)
+The terms below were read at the URLs shown on 2026-11-14. They are a summary for
+orientation, not legal advice, and the linked page is authoritative. Terms change.
+
+  - OSV (Open Source Vulnerabilities, osv.dev)
+      OSV aggregates records from many databases. Each keeps its own license. The OSV
+      documentation lists them per source, for example GitHub Advisory Database
+      (CC-BY 4.0), PyPI Advisory Database (CC-BY 4.0), Go Vulnerability Database
+      (CC-BY 4.0), Rust Advisory Database (CC0 1.0), Ubuntu (CC-BY-SA 4.0) and
+      Chainguard / Wolfi (CC-BY-NC-ND 4.0). The license of an OSV record is the license
+      of the database it came from. Check that list before using a new source.
+      https://google.github.io/osv.dev/data/
+
   - GitHub Advisory Database
+      Creative Commons Attribution 4.0 (CC BY 4.0). GitHub's terms say the attribution
+      term may be fulfilled by linking to https://github.com/advisories or to the
+      individual advisory records used.
+      https://github.com/github/advisory-database/blob/main/LICENSE.md
+      https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features#advisory-database
+
+  - PyPA Advisory Database (PyPI)
+      Creative Commons Attribution 4.0 (CC BY 4.0), per the repository LICENSE file. No
+      separate attribution wording was found in its README.
+      https://github.com/pypa/advisory-database/blob/main/LICENSE
+
   - CISA Known Exploited Vulnerabilities (KEV) catalog
-  - NVD (National Vulnerability Database)
+      Creative Commons Zero 1.0 (CC0 1.0). No attribution required. Content at third-party
+      links in the catalog is under those sites' own terms. Use of the data does not
+      authorize use of the CISA logo or DHS seal and is not an endorsement by CISA or DHS.
+      https://www.cisa.gov/sites/default/files/licenses/kev/license.txt
+
+  - NVD (National Vulnerability Database, NIST)
+      NIST states its publications are in the public domain under Title 17 of the United
+      States Code. Services that use the NVD API are asked to display: "This product uses
+      the NVD API but is not endorsed or certified by the NVD." The NVD name may identify
+      the source but not imply endorsement. Content from the API that has been modified
+      may not be attributed to the NVD.
+      https://nvd.nist.gov/developers/terms-of-use
+      https://nvd.nist.gov/developers/start-here
+
+  - CVE Program (CVE IDs and CVE Records, cve.org)
+      MITRE grants a perpetual, worldwide, royalty-free copyright license to reproduce,
+      prepare derivative works of and distribute CVE, provided that any copy reproduces
+      MITRE's copyright designation and that license.
+      https://www.cve.org/Legal/TermsOfUse
+
+Attribution: each overlay names the upstream advisory ID it is keyed by and lists the
+pages it relied on under `evidence`. This repository is not endorsed or certified by the
+NVD, GitHub, Google, PyPA, CISA, DHS, NIST or MITRE.
 
 Each upstream source has its own terms of use and license. Those terms must be checked
-and respected by anyone who reuses upstream data. This repository does not restate or
-alter them, and nothing here grants rights to upstream content. Names of upstream
-projects and services are used only to identify them.
+and respected by anyone who reuses upstream data. This repository summarizes them above
+but does not alter them, and nothing here grants rights to upstream content. Names of
+upstream projects and services are used only to identify them.

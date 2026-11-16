@@ -56,6 +56,16 @@ class CheckEvidence(unittest.TestCase):
         self.assertEqual(
             check_evidence.check_text(overlay("warm", "llm", "[]"), "x", True), [])
 
+    def test_rule_pack_needs_evidence_on_every_rule(self):
+        rule = "  - id: {}\n    title: t\n    evidence:\n      - url: https://example.com/a\n"
+        bare = "  - id: {}\n    title: t\n    evidence: []\n"
+        good = "schema_version: 0\npack: p\nrules:\n" + rule.format("a") + rule.format("b")
+        self.assertEqual(check_evidence.check_text(good, "x", False), [])
+        bad = "schema_version: 0\npack: p\nrules:\n" + rule.format("a") + bare.format("b")
+        probs = check_evidence.check_text(bad, "x", False)
+        self.assertEqual(len(probs), 1)
+        self.assertIn("rule 2", probs[0])
+
     def test_hot_rule_is_not_tier_checked(self):
         self.assertEqual(
             check_evidence.check_text(overlay("hot", "llm", "[]"), "x", False), [])

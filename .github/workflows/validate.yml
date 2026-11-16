@@ -50,6 +50,11 @@ jobs:
       - name: Evidence check
         run: python3 scripts/check_evidence.py overlays rules
 
+      # Non-blocking: a source being down must not block a merge.
+      - name: Evidence URL check
+        continue-on-error: true
+        run: python3 scripts/check_evidence_urls.py overlays rules
+
       - name: Doc coherence
         run: node scripts/check-doc-coherence.js --strict
 

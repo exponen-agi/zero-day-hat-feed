@@ -1,0 +1,58 @@
+schema_version: 1
+id: GHSA-rvmq-4x66-q7j3
+aliases:
+  - CVE-2020-11978
+  - BIT-airflow-2020-11978
+  - PYSEC-2020-14
+packages:
+  - ecosystem: PyPI
+    name: "apache-airflow"
+affected_symbols:
+  - package: "apache-airflow"
+    symbol: "airflow.example_dags.example_trigger_target_dag"
+    kind: module
+    note: "Example DAG. In 1.10.10 it puts the run's message value straight into a shell command. In 1.10.11 it passes it as an environment variable instead."
+  - package: "apache-airflow"
+    symbol: "load_examples"
+    kind: config
+    note: "When set to False the example DAGs are not loaded, and the advisory says the installation is then not vulnerable."
+exploit_conditions:
+  - "An Airflow version below the fix is running."
+  - "The example DAGs are loaded, meaning load_examples has not been set to False."
+  - "The attacker is an authenticated user who can trigger a DAG run with their own run configuration."
+  - "The command runs as the user of the Airflow worker or scheduler, depending on the executor."
+runtime_indicators:
+  - kind: library
+    value: "apache-airflow"
+    note: "Running at a version below the fix with example DAGs loaded."
+exploit_status: exploited_in_wild
+fix:
+  summary: "Upgrade apache-airflow to the fixed version or later."
+  min_fixed_versions:
+    - ecosystem: PyPI
+      name: "apache-airflow"
+      version: "1.10.11rc1"
+  mitigations:
+    - "Set load_examples to False in the Airflow configuration."
+evidence:
+  - url: https://osv.dev/vulnerability/GHSA-rvmq-4x66-q7j3
+    title: "OSV record GHSA-rvmq-4x66-q7j3"
+    retrieved: 2026-11-14
+  - url: https://raw.githubusercontent.com/github/advisory-database/main/advisories/github-reviewed/2020/07/GHSA-rvmq-4x66-q7j3/GHSA-rvmq-4x66-q7j3.json
+    title: "GitHub Advisory Database record GHSA-rvmq-4x66-q7j3 (raw JSON)"
+    retrieved: 2026-11-14
+  - url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+    title: "CISA Known Exploited Vulnerabilities catalog (JSON feed), entry for CVE-2020-11978"
+    retrieved: 2026-11-14
+  - url: https://raw.githubusercontent.com/apache/airflow/1.10.10/airflow/example_dags/example_trigger_target_dag.py
+    title: "Airflow 1.10.10 example_trigger_target_dag.py (before the fix)"
+    retrieved: 2026-11-14
+  - url: https://raw.githubusercontent.com/apache/airflow/1.10.11/airflow/example_dags/example_trigger_target_dag.py
+    title: "Airflow 1.10.11 example_trigger_target_dag.py (after the fix)"
+    retrieved: 2026-11-14
+tier: warm
+provenance:
+  drafted_by: llm
+  reviewed_by: []
+  reviewed_on: null
+updated: 2026-11-14
