@@ -59,7 +59,7 @@ in [intent/INTENT.md](intent/INTENT.md).
 1. A scheduled job in the main repository ingests public sources, drafts overlays and
    rules, and opens a pull request here.
 2. A maintainer reviews against the [evidence policy](docs/evidence-policy.md) and merges.
-3. A maintainer tags a release. CI builds a bundle and a manifest, signs them, and
+3. A maintainer tags a release. CI builds a bundle and a manifest, signs the manifest, and
    attaches them to a GitHub release.
 4. Clients download the release and verify the signature before using it.
 
@@ -67,22 +67,23 @@ Details and a diagram: [docs/release-process.md](docs/release-process.md).
 
 ## Verify a release
 
-**Planned.** No release exists yet, so there is nothing to verify. Releases will be signed
-with [cosign](https://docs.sigstore.dev/cosign/overview/) keyless signing from the
-release workflow. The command below is the intended form. Replace `<file>` with the
-downloaded bundle or `manifest.json`, and `<tag>` with the release tag.
+**Planned.** No release exists yet, so there is nothing to verify. The release workflow has
+never run (F-03 in [intent/NEXT.md](intent/NEXT.md)), so this command is untested. Releases
+will be signed with [cosign](https://docs.sigstore.dev/cosign/overview/) keyless signing
+from the release workflow. What is signed is `manifest.json`. Its signature is the Sigstore
+bundle `manifest.json.sigstore.json` attached to the same release. With cosign v3:
 
 ```sh
 cosign verify-blob \
-  --certificate-identity-regexp '^https://github.com/exponen-agi/zero-day-hat-feed/\.github/workflows/release\.yml@refs/tags/v.*$' \
+  --bundle manifest.json.sigstore.json \
+  --certificate-identity-regexp '^https://github\.com/exponen-agi/zero-day-hat-feed/\.github/workflows/release\.yml@refs/tags/v.*$' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --certificate <file>.pem \
-  --signature <file>.sig \
-  <file>
+  manifest.json
 ```
 
 After the signature checks out, compare the bundle's SHA-256 with `bundle_sha256` in the
-signed `manifest.json`.
+signed `manifest.json`, then each file's SHA-256 with its entry under `files`. The engine
+does the same checks in that order.
 
 ## Tiers
 
