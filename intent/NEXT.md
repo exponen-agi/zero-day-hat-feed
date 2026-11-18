@@ -1,6 +1,6 @@
 # Next steps
 
-> **Resume here.** The ordered list of what to do next in this repo. Last updated 2026-11-14.
+> **Resume here.** The ordered list of what to do next in this repo. Last updated 2026-11-18.
 > The cross-repo order, the decisions and the reasoning are in the main repo's
 > [`intent/NEXT.md`](https://github.com/exponen-agi/zero-day-hat/blob/main/intent/NEXT.md).
 > This file only lists the feed repo's own steps and what each one waits on.
@@ -19,7 +19,7 @@
 | ID | Task | Waits on |
 | :-- | :-- | :-- |
 | F-04 | **Done 2026-11-14.** `schemas/rule.schema.json` (draft v0) is synced from the main repo, and the evidence check now reads rule packs. The format itself is still a draft | Nothing |
-| F-05 | Make the signing decision final and document the verification command with the real identity | Unblocked: cosign keyless is the recorded v0.1 default (N-01). The real identity is only known after the first release run (F-03) |
+| F-05 | **Mostly done 2026-11-18.** `release.yml` now signs `manifest.json` into a Sigstore bundle (cosign v3.1.4, pinned), the format the engine verifies, and the README has the matching `verify-blob` command. Still to do: confirm the real signing identity after the first release run. Decide whether to sign the tarball too (today it is covered by its hash in the signed manifest) | F-03 |
 | F-06 | Add a CI check that `schemas/` matches a pinned tag of the main repo, so drift is caught | A first tag in the main repo |
 | F-07 | **Half done.** `NOTICE` lists each source's terms, read on 2026-11-14. Still open: the license of the overlays themselves, then `GOVERNANCE.md`, `LICENSE` and the README | Your decision (N-06 in the main repo, which holds the recommendation) |
 
@@ -60,7 +60,8 @@
 
 ## Known gaps
 
-- The signed-release workflow has never run, and the `cosign sign-blob` flags are untested.
+- The signed-release workflow has never run, so its cosign flags (taken from the cosign v3.1.4
+  docs) are untested.
 - `min_engine_version` in the bundle builder is the placeholder `0.0.0`.
 - `rules/` is empty.
 - No overlay has been reviewed by a person yet (F-08).

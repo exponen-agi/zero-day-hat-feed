@@ -17,6 +17,12 @@ All notable changes to this repository are documented here. The format is based 
   and reachable.
 - `NOTICE` now lists each upstream source with its data license and the page it was read on.
 
+### Changed
+
+- The release workflow signs `manifest.json` into a Sigstore bundle with a pinned cosign, so
+  the engine can verify it. The manifest schema allows a null tier for files that are not
+  overlays, as the bundle builder writes them.
+
 ### Fixed
 
 - `scripts/check_evidence.py` rejected every valid rule pack, because it looked for

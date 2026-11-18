@@ -1,8 +1,8 @@
 # Release process
 
 Data changes arrive as pull requests and are reviewed by a person. A release is cut by
-tagging. CI builds the bundle, signs it with keyless signing, and publishes it. Nothing is
-published by hand.
+tagging. CI builds the bundle and manifest, signs the manifest with keyless signing, and
+publishes them. Nothing is published by hand.
 
 ```mermaid
 flowchart LR
@@ -12,7 +12,7 @@ flowchart LR
   D --> E[Merge]
   E --> F[Tag v*]
   F --> G[Build bundle and manifest]
-  G --> H[Sign with cosign keyless]
+  G --> H[Sign manifest with cosign keyless]
   H --> I[GitHub release]
   I --> J[Client downloads and verifies]
 ```
@@ -28,14 +28,18 @@ flowchart LR
 5. **Tag.** A maintainer pushes a tag starting with `v`.
 6. **Build.** The `release` workflow runs `scripts/build_bundle.py`, which produces a
    deterministic `tar.gz` and a `manifest.json` with a SHA-256 per file and for the bundle.
-7. **Sign.** The workflow signs the bundle and the manifest with cosign using the GitHub
-   OIDC identity. There is no long-lived key.
-8. **Publish.** The workflow uploads the bundle, manifest, signatures and certificates to a
-   GitHub release. Only this job has `id-token: write` and `contents: write`.
+7. **Sign.** The workflow signs `manifest.json` with cosign keyless, using the GitHub OIDC
+   identity, and writes the Sigstore bundle `manifest.json.sigstore.json`. There is no
+   long-lived key. The bundle is covered through the manifest, which records its SHA-256 and
+   every file's SHA-256. The cosign version is pinned in the workflow.
+8. **Publish.** The workflow uploads the bundle, `manifest.json` and
+   `manifest.json.sigstore.json` to a GitHub release. Only this job has `id-token: write` and
+   `contents: write`.
 9. **Verify.** Clients verify before use. Command: [README](../README.md#verify-a-release).
 
 Bundles and manifests are never committed. The manifest format is described by the schema
 in the main repository, and an illustrative copy is
 [`examples/manifest.example.json`](../examples/manifest.example.json).
 
-Status: Planned. No release has been cut.
+Status: Planned. No release has been cut, and the release workflow has never run (F-03 in
+[intent/NEXT.md](../intent/NEXT.md)).

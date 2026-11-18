@@ -13,6 +13,6 @@ scripts/sync-schemas.sh --from ../zero-day-hat
 scripts/sync-schemas.sh --tag <tag>
 ```
 
-The files here were last synced from a local checkout of the main repository on 2026-11-14.
+The files here were last synced from a local checkout of the main repository on 2026-11-18.
 No tag exists there yet, so the copy is not pinned and nothing detects drift (F-06 in
 [`intent/NEXT.md`](../intent/NEXT.md)).
