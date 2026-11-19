@@ -19,7 +19,7 @@
 | ID | Task | Waits on |
 | :-- | :-- | :-- |
 | F-04 | **Done 2026-11-14.** `schemas/rule.schema.json` (draft v0) is synced from the main repo, and the evidence check now reads rule packs. The format itself is still a draft | Nothing |
-| F-05 | **Mostly done 2026-11-18.** `release.yml` now signs `manifest.json` into a Sigstore bundle (cosign v3.1.4, pinned), the format the engine verifies, and the README has the matching `verify-blob` command. Still to do: confirm the real signing identity after the first release run. Decide whether to sign the tarball too (today it is covered by its hash in the signed manifest) | F-03 |
+| F-05 | ~~`release.yml` signs `manifest.json` into a Sigstore bundle (cosign v3.1.4, pinned), the format the engine verifies, and the README has the matching `verify-blob` command.~~ Done 2026-11-18, untested until F-03. Still to do: confirm the real signing identity after the first release run. Decide whether to sign the tarball too (today it is covered by its hash in the signed manifest) | F-03 |
 | F-06 | Add a CI check that `schemas/` matches a pinned tag of the main repo, so drift is caught | A first tag in the main repo |
 | F-07 | **Half done.** `NOTICE` lists each source's terms, read on 2026-11-14. Still open: the license of the overlays themselves, then `GOVERNANCE.md`, `LICENSE` and the README | Your decision (N-06 in the main repo, which holds the recommendation) |
 
