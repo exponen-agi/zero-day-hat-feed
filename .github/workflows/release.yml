@@ -30,7 +30,7 @@ jobs:
           python3 scripts/build_bundle.py --feed-version "${GITHUB_REF_NAME#v}" --out dist
 
       # Never run yet (intent/NEXT.md F-03). Flags are from the cosign v3.1.4 docs, untested here.
-      - uses: sigstore/cosign-installer@v4.1.3
+      - uses: sigstore/cosign-installer@v4.1.4
         with:
           cosign-release: "v3.1.4"
 
