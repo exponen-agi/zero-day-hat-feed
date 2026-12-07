@@ -8,7 +8,7 @@ All notable changes to this repository are documented here. The format is based 
 
 ### Added
 
-- Mark pre-release tags as pre-releases in the release workflow (PR #10, open).
+- Mark pre-release tags as pre-releases in the release workflow (PR #10).
 - The first eight overlays, for advisories in the CISA KEV catalog that affect npm or PyPI
   packages. All are drafted by an LLM, unreviewed and in the warm tier until a person
   reviews them.

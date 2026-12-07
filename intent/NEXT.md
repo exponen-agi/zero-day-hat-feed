@@ -15,9 +15,9 @@
   After the test, decide whether to keep or delete the test release and tag.
   **Status 2026-12-07: still pending.** The session that tried to push the tag was refused with
   HTTP 403 by its proxy, so only you can push it. Feed
-  [PR #10](https://github.com/exponen-agi/zero-day-hat-feed/pull/10) (open) fixes
-  `gh release create` so a `-rc` tag becomes a pre-release and not "Latest". Merge it first,
-  then from a clone on `main`:
+  [PR #10](https://github.com/exponen-agi/zero-day-hat-feed/pull/10) is merged: the release
+  workflow now marks a `-rc` tag as a pre-release and not "Latest". You can push the tag now,
+  from a clone on `main`:
 
   ```sh
   git tag v0.0.1-rc1
@@ -26,7 +26,7 @@
 
   After the first run, compare the real signing identity with the README's identity regexp and
   with the default in the engine's configurable verifier (main repo
-  [PR #15](https://github.com/exponen-agi/zero-day-hat/pull/15), open), and report the result so
+  [PR #15](https://github.com/exponen-agi/zero-day-hat/pull/15), merged), and report the result so
   the main repo can do T035 (run the skill by hand).
 
 ## Steps that wait on the main repo
