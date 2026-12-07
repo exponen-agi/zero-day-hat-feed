@@ -46,7 +46,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # A hyphen in the tag (v1.2.3-rc.2) is a semver pre-release: mark it so it is not "Latest".
+          case "$GITHUB_REF_NAME" in
+            *-*) channel="--prerelease --latest=false" ;;
+            *) channel="" ;;
+          esac
+          # shellcheck disable=SC2086 # channel is a fixed flag list, split on purpose
           gh release create "$GITHUB_REF_NAME" dist/* \
             --verify-tag \
             --title "$GITHUB_REF_NAME" \
-            --generate-notes
+            --generate-notes \
+            $channel
