@@ -1,6 +1,6 @@
 # Next steps
 
-> **Resume here.** The ordered list of what to do next in this repo. Last updated 2026-11-18.
+> **Resume here.** The ordered list of what to do next in this repo. Last updated 2026-12-07.
 > The cross-repo order, the decisions and the reasoning are in the main repo's
 > [`intent/NEXT.md`](https://github.com/exponen-agi/zero-day-hat/blob/main/intent/NEXT.md).
 > This file only lists the feed repo's own steps and what each one waits on.
@@ -13,6 +13,21 @@
 - [ ] **F-03 Dry-run the release workflow,** then verify the signature as the README
   documents. The workflow only runs on a `v*` tag and has never run. Use a pre-release tag.
   After the test, decide whether to keep or delete the test release and tag.
+  **Status 2026-12-07: still pending.** The session that tried to push the tag was refused with
+  HTTP 403 by its proxy, so only you can push it. Feed
+  [PR #10](https://github.com/exponen-agi/zero-day-hat-feed/pull/10) (open) fixes
+  `gh release create` so a `-rc` tag becomes a pre-release and not "Latest". Merge it first,
+  then from a clone on `main`:
+
+  ```sh
+  git tag v0.0.1-rc1
+  git push origin v0.0.1-rc1
+  ```
+
+  After the first run, compare the real signing identity with the README's identity regexp and
+  with the default in the engine's configurable verifier (main repo
+  [PR #15](https://github.com/exponen-agi/zero-day-hat/pull/15), open), and report the result so
+  the main repo can do T035 (run the skill by hand).
 
 ## Steps that wait on the main repo
 
