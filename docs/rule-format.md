@@ -1,13 +1,18 @@
 # Rule pack format
 
-**Draft v0.** This format is a proposal and will change. The authoritative schema is
-`rule.schema.json`, also draft v0. It is owned by the main repository and synced into
-[`schemas/`](../schemas/README.md). Where this document and the schema differ, the schema
-wins.
+This page describes the proposed format for rule packs.
 
-A rule pack is a YAML file in `rules/` holding reviewed detection rules. A rule says how to
-recognise, in a repository or a running system, the condition an advisory describes. Rules
-supplement overlays. They are not a second advisory database.
+> **Planned: draft v0 format.** `rules/` is empty and the engine does not read rules yet.
+> The format will change.
+
+The authoritative schema is `rule.schema.json`, also draft v0. It is owned by the main
+repository and synced into [`schemas/`](../schemas/README.md). Where this document and the
+schema differ, the schema wins. CI already validates any rule pack against it, and
+`scripts/check_evidence.py` checks each rule's evidence.
+
+A rule pack is a YAML file in `rules/` that holds reviewed detection rules. A rule says how
+to recognise the condition an advisory describes, in a repository or a running system.
+Rules add to overlays. They are not a second advisory database.
 
 ## Fields
 

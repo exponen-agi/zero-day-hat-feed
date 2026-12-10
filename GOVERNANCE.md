@@ -1,5 +1,7 @@
 # Governance
 
+This page says who decides what goes into the feed and how.
+
 This repository is pre-alpha and maintained by the
 [exponen-agi](https://github.com/exponen-agi) organization. The model is deliberately
 small.
@@ -9,6 +11,11 @@ small.
 - **Maintainers** review and merge every overlay and rule change, tag releases, and
   respond to security reports. Maintainers are listed in [CODEOWNERS](.github/CODEOWNERS).
 - **Contributors** propose changes by pull request. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+**Today.** [CODEOWNERS](.github/CODEOWNERS) lists one maintainer, so a second maintainer
+cannot review rule changes yet, and no person has reviewed the 8 LLM-drafted overlays
+(their `reviewed_by` is empty). The policy below stands. The engine does not let an
+unreviewed overlay hide a finding.
 
 ## Decisions
 

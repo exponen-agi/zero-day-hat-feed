@@ -1,5 +1,7 @@
 # Security policy
 
+This page says what counts as a security issue in the feed and how to report one.
+
 ## The main risk is feed poisoning
 
 This repository's output is trusted by clients. A malicious or mistaken overlay or rule
@@ -15,7 +17,9 @@ the following as security issues:
 ## Reporting
 
 Use GitHub private vulnerability reporting: open the repository's Security tab and choose
-"Report a vulnerability". Do not open a public issue for these.
+"Report a vulnerability". Do not open a public issue for these. The repository is
+currently private, so whether private reporting is available to you depends on your
+access and the repository settings. Check the repository's Security tab.
 
 Please include the file or workflow affected, what you expected and what happened, and
 evidence. Reports will be acknowledged on a best-effort basis. This is a pre-alpha,
@@ -23,7 +27,9 @@ volunteer-run project and no response time is promised yet.
 
 ## Supported versions
 
-Nothing is released yet. Once releases exist, only the latest release is supported.
+One signed pre-release exists, `v0.0.1-rc1`. Its overlays are all unreviewed LLM drafts
+(see [docs/release-process.md](docs/release-process.md#first-release-v001-rc1)). Only the
+latest release is supported.
 
 ## Not security issues
 
@@ -32,5 +38,6 @@ using the overlay request template.
 
 ## Verifying what you download
 
-Planned: releases are signed with cosign keyless signing. Instructions are in the
-[README](README.md#verify-a-release).
+Releases are signed with cosign keyless signing from the release workflow. What is signed
+is described in [docs/release-process.md](docs/release-process.md#what-is-signed). The
+verification command is in the [README](README.md#verify-a-release).
