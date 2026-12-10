@@ -1,6 +1,6 @@
 # Next steps
 
-> **Resume here.** The ordered list of what to do next in this repo. Last updated 2026-12-07.
+> **Resume here.** The ordered list of what to do next in this repo. Last updated 2026-12-10.
 > The cross-repo order, the decisions and the reasoning are in the main repo's
 > [`intent/NEXT.md`](https://github.com/exponen-agi/zero-day-hat/blob/main/intent/NEXT.md).
 > This file only lists the feed repo's own steps and what each one waits on.
@@ -10,31 +10,25 @@
 - [x] **F-01 Confirm the maintainer handle.** `cloudbloqavi` is the GitHub login of the account
   the 2026-11-14 session ran under, so the inference holds.
 - [ ] **F-02 Do the repo settings checklist** (below). Only you can do these.
-- [ ] **F-03 Dry-run the release workflow,** then verify the signature as the README
-  documents. The workflow only runs on a `v*` tag and has never run. Use a pre-release tag.
-  After the test, decide whether to keep or delete the test release and tag.
-  **Status 2026-12-07: still pending.** The session that tried to push the tag was refused with
-  HTTP 403 by its proxy, so only you can push it. Feed
-  [PR #10](https://github.com/exponen-agi/zero-day-hat-feed/pull/10) is merged: the release
-  workflow now marks a `-rc` tag as a pre-release and not "Latest". You can push the tag now,
-  from a clone on `main`:
-
-  ```sh
-  git tag v0.0.1-rc1
-  git push origin v0.0.1-rc1
-  ```
-
-  After the first run, compare the real signing identity with the README's identity regexp and
-  with the default in the engine's configurable verifier (main repo
-  [PR #15](https://github.com/exponen-agi/zero-day-hat/pull/15), merged), and report the result so
-  the main repo can do T035 (run the skill by hand).
+- [x] **F-03 Dry-run the release workflow,** then verify the signature as the README
+  documents. **Done 2026-12-10.** The workflow ran on tag `v0.0.1-rc1` (run 48481417273,
+  success, every step green). The release is a published pre-release, not "Latest", with
+  `manifest.json`, `manifest.json.sigstore.json` and `zero-day-hat-feed-0.0.1-rc1.tar.gz`.
+  `manifest.json` passes `schemas/bundle-manifest.schema.json`, and the tarball's SHA-256
+  equals `bundle_sha256`. The README's `cosign verify-blob` command printed "Verified OK"
+  (cosign v3.1.4). The engine's `zdh feed-update --from-dir` and `feed-status` also returned
+  `signature_verified: true`. Not tested: `zdh feed-update` downloading from GitHub (the repo
+  is private, so release downloads need credentials). Still open: whether to keep or delete
+  the test release and tag.
+- **Release caveat.** The `v0.0.1-rc1` release holds the eight unreviewed LLM-drafted overlays
+  (F-08), so it must not be treated as a reviewed feed.
 
 ## Steps that wait on the main repo
 
 | ID | Task | Waits on |
 | :-- | :-- | :-- |
 | F-04 | **Done 2026-11-14.** `schemas/rule.schema.json` (draft v0) is synced from the main repo, and the evidence check now reads rule packs. The format itself is still a draft | Nothing |
-| F-05 | ~~`release.yml` signs `manifest.json` into a Sigstore bundle (cosign v3.1.4, pinned), the format the engine verifies, and the README has the matching `verify-blob` command.~~ Done 2026-11-18, untested until F-03. Still to do: confirm the real signing identity after the first release run. Decide whether to sign the tarball too (today it is covered by its hash in the signed manifest) | F-03 |
+| F-05 | ~~`release.yml` signs `manifest.json` into a Sigstore bundle (cosign v3.1.4, pinned), the format the engine verifies, and the README has the matching `verify-blob` command.~~ Done 2026-11-18, ran 2026-12-10 (F-03). The real signing identity is confirmed: `https://github.com/exponen-agi/zero-day-hat-feed/.github/workflows/release.yml@refs/tags/v0.0.1-rc1`, issuer `https://token.actions.githubusercontent.com`. Open: decide whether to sign the tarball too (today it is covered by its hash in the signed manifest) | Nothing |
 | F-06 | Add a CI check that `schemas/` matches a pinned tag of the main repo, so drift is caught | A first tag in the main repo |
 | F-07 | **Half done.** `NOTICE` lists each source's terms, read on 2026-11-14. Still open: the license of the overlays themselves, then `GOVERNANCE.md`, `LICENSE` and the README | Your decision (N-06 in the main repo, which holds the recommendation) |
 
@@ -75,9 +69,8 @@
 
 ## Known gaps
 
-- The signed-release workflow has never run, so its cosign flags (taken from the cosign v3.1.4
-  docs) are untested.
-- `min_engine_version` in the bundle builder is the placeholder `0.0.0`.
+- `min_engine_version` in the bundle builder is the placeholder `0.0.0`. The `v0.0.1-rc1`
+  manifest carries it.
 - `rules/` is empty.
 - No overlay has been reviewed by a person yet (F-08).
 

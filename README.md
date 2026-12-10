@@ -67,9 +67,10 @@ Details and a diagram: [docs/release-process.md](docs/release-process.md).
 
 ## Verify a release
 
-**Planned.** No release exists yet, so there is nothing to verify. The release workflow has
-never run (F-03 in [intent/NEXT.md](intent/NEXT.md)), so this command is untested. Releases
-will be signed with [cosign](https://docs.sigstore.dev/cosign/overview/) keyless signing
+The first signed release, the pre-release `v0.0.1-rc1`, was verified on 2026-12-10 with the
+command below (cosign v3.1.4, output "Verified OK"). It holds unreviewed, LLM-drafted
+overlays, so it is not a reviewed feed (F-08 in [intent/NEXT.md](intent/NEXT.md)).
+Releases are signed with [cosign](https://docs.sigstore.dev/cosign/overview/) keyless signing
 from the release workflow. What is signed is `manifest.json`. Its signature is the Sigstore
 bundle `manifest.json.sigstore.json` attached to the same release. With cosign v3:
 
@@ -80,6 +81,12 @@ cosign verify-blob \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
   manifest.json
 ```
+
+The identity of the `v0.0.1-rc1` signature is
+`https://github.com/exponen-agi/zero-day-hat-feed/.github/workflows/release.yml@refs/tags/v0.0.1-rc1`,
+with issuer `https://token.actions.githubusercontent.com`. While this repository is private,
+downloading release assets needs credentials. Only the engine's `--from-dir` path was tested
+against this release. Its download from GitHub was not.
 
 After the signature checks out, compare the bundle's SHA-256 with `bundle_sha256` in the
 signed `manifest.json`, then each file's SHA-256 with its entry under `files`. The engine

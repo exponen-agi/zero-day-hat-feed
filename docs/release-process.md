@@ -41,5 +41,6 @@ Bundles and manifests are never committed. The manifest format is described by t
 in the main repository, and an illustrative copy is
 [`examples/manifest.example.json`](../examples/manifest.example.json).
 
-Status: Planned. No release has been cut, and the release workflow has never run (F-03 in
-[intent/NEXT.md](../intent/NEXT.md)).
+Status: the workflow ran for the first time on tag `v0.0.1-rc1` (2026-12-10, run 48481417273,
+success), and the release verified with the README command. That pre-release holds unreviewed
+overlays (F-08 in [intent/NEXT.md](../intent/NEXT.md)).

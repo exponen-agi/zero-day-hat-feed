@@ -29,7 +29,7 @@ jobs:
         run: |
           python3 scripts/build_bundle.py --feed-version "${GITHUB_REF_NAME#v}" --out dist
 
-      # Never run yet (intent/NEXT.md F-03). Flags are from the cosign v3.1.4 docs, untested here.
+      # First run: tag v0.0.1-rc1 on 2026-12-10, verified with cosign v3.1.4 (intent/NEXT.md F-03).
       - uses: sigstore/cosign-installer@v4.1.4
         with:
           cosign-release: "v3.1.4"
