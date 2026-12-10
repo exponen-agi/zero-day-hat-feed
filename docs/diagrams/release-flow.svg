@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-labelledby="t d">
+<title id="t">How an overlay goes from draft to a verified release used in scans</title>
+<desc id="d">Eight steps. 1, a person or an LLM drafts an overlay and drafted_by records which; an automated draft pipeline on a schedule is planned. 2, a pull request runs CI checks on the schema, evidence links and tests. 3, a maintainer reviews it and sets reviewed_by. 4, a maintainer pushes a vX.Y.Z tag by hand. 5, the release.yml workflow builds the bundle and signs manifest.json with cosign keyless signing using GitHub OIDC; the signature is created here. 6, the GitHub release holds manifest.json, the .sigstore.json bundle and the bundle tarball. 7, the engine verifies offline the signature, signer identity, file hashes and that it is not a rollback; the signature is checked here, and anything changed between steps 5 and 7 fails the check. 8, the overlays are joined to advisories by ID in scans. Steps 1 to 6 happen in the zero-day-hat-feed repo and its release workflow, steps 7 and 8 on your machine.</desc>
+<style>
+svg{--bg:#ffffff;--ink:#121212;--red:#e3120b;--slate:#2e6f8e;--panel:#e3ecf0;--muted:#5b6670;--rule:#c3ced4}
+@media (prefers-color-scheme: dark){svg{--bg:#10191e;--ink:#e8edf0;--red:#ff5a4e;--slate:#6fb3d2;--panel:#1b2a32;--muted:#93a3ad;--rule:#3a4c56}}
+.bg{fill:var(--bg)}
+text{fill:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:13px}
+.d{font-family:Georgia,"Source Serif 4",serif;font-weight:600}
+.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:12px}
+.mu{fill:var(--muted)}.sm{font-size:12px}.it{font-style:italic}.b{font-weight:600}
+.rt{fill:var(--red)}.st{fill:var(--slate)}
+.kick{fill:var(--red)}
+.panel{fill:var(--panel);stroke:var(--slate);stroke-width:1.2}
+.box{fill:var(--bg);stroke:var(--ink);stroke-width:1}
+.ext{fill:var(--bg);stroke:var(--muted);stroke-width:1}
+.hot{fill:var(--bg);stroke:var(--red);stroke-width:1.6}
+.plan{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4}
+.bound{fill:none;stroke:var(--ink);stroke-width:1}
+.rule{stroke:var(--rule);stroke-width:1}
+.ln{fill:none;stroke:var(--slate);stroke-width:1.4}
+.lnr{fill:none;stroke:var(--red);stroke-width:1.6}
+.lnm{fill:none;stroke:var(--muted);stroke-width:1}
+.lnd{fill:none;stroke:var(--muted);stroke-width:1.1;stroke-dasharray:4 3}
+.mk{fill:var(--slate)}.mkr{fill:var(--red)}.mkm{fill:var(--muted)}
+</style>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0 0L10 5L0 10z"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mkr" d="M0 0L10 5L0 10z"/></marker>
+<marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mkm" d="M0 0L10 5L0 10z"/></marker>
+</defs>
+<rect class="bg" width="1200" height="420"/>
+<rect class="kick" x="40" y="20" width="36" height="5"/>
+<text class="d" x="40" y="54" style="font-size:26px">How knowledge gets from a draft into your scan</text>
+<text class="mu" x="40" y="80" style="font-size:14px">Overlays change only through pull requests. Releases are signed in CI and checked on your machine before use.</text>
+<rect class="plan" x="40" y="98" width="230" height="44"/>
+<text class="mu" x="56" y="117">Automated draft pipeline (cron)</text>
+<text class="mu sm b" x="56" y="134">Planned</text>
+<line class="lnd" x1="110" y1="142" x2="110" y2="164" marker-end="url(#am)"/>
+<line class="ln" x1="126" y1="180" x2="232" y2="180" marker-end="url(#a)"/>
+<line class="ln" x1="266" y1="180" x2="372" y2="180" marker-end="url(#a)"/>
+<line class="ln" x1="406" y1="180" x2="512" y2="180" marker-end="url(#a)"/>
+<line class="ln" x1="546" y1="180" x2="652" y2="180" marker-end="url(#a)"/>
+<line class="ln" x1="686" y1="180" x2="792" y2="180" marker-end="url(#a)"/>
+<line class="ln" x1="826" y1="180" x2="932" y2="180" marker-end="url(#a)"/>
+<line class="ln" x1="966" y1="180" x2="1072" y2="180" marker-end="url(#a)"/>
+<circle cx="110" cy="180" r="14" fill="var(--bg)" stroke="var(--slate)" stroke-width="1.4"/>
+<text class="b st" x="110" y="185" text-anchor="middle">1</text>
+<text class="b" x="110" y="220" text-anchor="middle">Draft overlay</text>
+<text class="sm" x="110" y="242" text-anchor="middle">A person or an LLM</text>
+<text class="sm" x="110" y="259" text-anchor="middle">writes it. <tspan class="m">drafted_by</tspan></text>
+<text class="sm" x="110" y="276" text-anchor="middle">says which.</text>
+<circle cx="250" cy="180" r="14" fill="var(--bg)" stroke="var(--slate)" stroke-width="1.4"/>
+<text class="b st" x="250" y="185" text-anchor="middle">2</text>
+<text class="b" x="250" y="220" text-anchor="middle">Pull request</text>
+<text class="sm" x="250" y="242" text-anchor="middle">CI checks the schema,</text>
+<text class="sm" x="250" y="259" text-anchor="middle">evidence links</text>
+<text class="sm" x="250" y="276" text-anchor="middle">and tests.</text>
+<circle cx="390" cy="180" r="14" fill="var(--bg)" stroke="var(--slate)" stroke-width="1.4"/>
+<text class="b st" x="390" y="185" text-anchor="middle">3</text>
+<text class="b" x="390" y="220" text-anchor="middle">Maintainer review</text>
+<text class="sm" x="390" y="242" text-anchor="middle">Sets <tspan class="m">reviewed_by</tspan></text>
+<text class="sm" x="390" y="259" text-anchor="middle">after reading the</text>
+<text class="sm" x="390" y="276" text-anchor="middle">evidence.</text>
+<circle cx="530" cy="180" r="14" fill="var(--bg)" stroke="var(--slate)" stroke-width="1.4"/>
+<text class="b st" x="530" y="185" text-anchor="middle">4</text>
+<text class="b" x="530" y="220" text-anchor="middle">Tag pushed</text>
+<text class="sm" x="530" y="242" text-anchor="middle">A maintainer pushes</text>
+<text class="sm" x="530" y="259" text-anchor="middle"><tspan class="m">vX.Y.Z</tspan> by hand.</text>
+<circle cx="670" cy="180" r="14" fill="var(--red)"/>
+<text class="b" x="670" y="185" text-anchor="middle" style="fill:var(--bg)">5</text>
+<text class="b" x="670" y="220" text-anchor="middle">Build and sign</text>
+<text class="sm" x="670" y="242" text-anchor="middle"><tspan class="m">release.yml</tspan> builds</text>
+<text class="sm" x="670" y="259" text-anchor="middle">the bundle and signs</text>
+<text class="sm" x="670" y="276" text-anchor="middle"><tspan class="m">manifest.json</tspan>, cosign</text>
+<text class="sm" x="670" y="293" text-anchor="middle">keyless (GitHub OIDC).</text>
+<circle cx="810" cy="180" r="14" fill="var(--bg)" stroke="var(--slate)" stroke-width="1.4"/>
+<text class="b st" x="810" y="185" text-anchor="middle">6</text>
+<text class="b" x="810" y="220" text-anchor="middle">GitHub release</text>
+<text class="sm" x="810" y="242" text-anchor="middle"><tspan class="m">manifest.json</tspan></text>
+<text class="sm" x="810" y="259" text-anchor="middle"><tspan class="m">.sigstore.json</tspan></text>
+<text class="sm" x="810" y="276" text-anchor="middle">bundle (.tar.gz)</text>
+<circle cx="950" cy="180" r="14" fill="var(--red)"/>
+<text class="b" x="950" y="185" text-anchor="middle" style="fill:var(--bg)">7</text>
+<text class="b" x="950" y="220" text-anchor="middle">Engine verifies</text>
+<text class="sm" x="950" y="242" text-anchor="middle">Offline: signature,</text>
+<text class="sm" x="950" y="259" text-anchor="middle">signer identity,</text>
+<text class="sm" x="950" y="276" text-anchor="middle">file hashes,</text>
+<text class="sm" x="950" y="293" text-anchor="middle">no rollback.</text>
+<circle cx="1090" cy="180" r="14" fill="var(--bg)" stroke="var(--slate)" stroke-width="1.4"/>
+<text class="b st" x="1090" y="185" text-anchor="middle">8</text>
+<text class="b" x="1090" y="220" text-anchor="middle">Used in scans</text>
+<text class="sm" x="1090" y="242" text-anchor="middle">Overlays join</text>
+<text class="sm" x="1090" y="259" text-anchor="middle">advisories by ID.</text>
+<text class="rt sm b" x="670" y="154" text-anchor="middle">Signature created</text>
+<text class="rt sm b" x="950" y="154" text-anchor="middle">Signature checked</text>
+<path d="M670 314V322H950V314" fill="none" stroke="var(--red)" stroke-width="1.2"/>
+<text class="sm" x="810" y="340" text-anchor="middle">Anything changed in between fails the check.</text>
+<line class="rule" x1="40" y1="364" x2="1160" y2="364"/>
+<line class="rule" x1="880" y1="364" x2="880" y2="404"/>
+<text class="mu sm" x="40" y="386">In the <tspan class="m">zero-day-hat-feed</tspan> repo and its GitHub Actions release workflow</text>
+<text class="mu sm" x="896" y="386">On your machine</text>
+</svg>
