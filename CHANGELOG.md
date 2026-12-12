@@ -8,6 +8,7 @@ All notable changes to this repository are documented here. The format is based 
 
 ### Added
 
+- First signed pre-release `v0.0.1-rc1` (workflow run 48481417273), verified with cosign on 2026-12-10. The README, `docs/release-process.md`, `release.yml` comments and `intent/NEXT.md` no longer say the release workflow has never run.
 - Mark pre-release tags as pre-releases in the release workflow (PR #10).
 - The first eight overlays, for advisories in the CISA KEV catalog that affect npm or PyPI
   packages. All are drafted by an LLM, unreviewed and in the warm tier until a person

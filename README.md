@@ -168,6 +168,10 @@ The identity of the `v0.0.1-rc1` signature is
 `https://github.com/exponen-agi/zero-day-hat-feed/.github/workflows/release.yml@refs/tags/v0.0.1-rc1`,
 with issuer `https://token.actions.githubusercontent.com`.
 
+While this repository is private, downloading release assets needs credentials. Only the engine's
+`--from-dir` path was tested against this release. Its download from GitHub was not. Details:
+[First release](docs/release-process.md#first-release-v001-rc1).
+
 After the signature checks out, compare the bundle's SHA-256 with `bundle_sha256` in the signed
 `manifest.json`, then each file's SHA-256 with its entry under `files`. The engine does the same checks in that
 order, and also refuses a release older than the one it already has.
