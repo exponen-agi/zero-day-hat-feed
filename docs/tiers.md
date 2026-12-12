@@ -1,5 +1,12 @@
 # Tiers
 
+This page explains the hot, warm and cold tiers that decide how much of an overlay ships in
+each release.
+
+> **Status.** A tier is a label only today. Every overlay ships in full in every release,
+> whatever its tier, and the engine does not read `tier`. The compact index, on-demand
+> fetch of warm overlays and cold archive packs are **Planned**. `archive/` is empty.
+
 Content is tiered by activity, not age. Nothing is deleted. Every tier change is logged in
 the pull request that makes it.
 
