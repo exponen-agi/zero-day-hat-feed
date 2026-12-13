@@ -152,7 +152,7 @@ check a release yourself, or mirror it internally.
 
 The first signed release, the pre-release `v0.0.1-rc1`, was verified on 2026-12-10 with the command below
 (cosign v3.1.4, output "Verified OK"). It holds unreviewed, LLM-drafted overlays, so it is not a reviewed
-feed. Releases are signed with [cosign](https://docs.sigstore.dev/cosign/overview/) keyless signing from the
+feed (F-08 in [intent/NEXT.md](intent/NEXT.md)). Releases are signed with [cosign](https://docs.sigstore.dev/cosign/overview/) keyless signing from the
 release workflow. What is signed is `manifest.json`. Its signature is the Sigstore bundle
 `manifest.json.sigstore.json` attached to the same release. With cosign v3:
 
