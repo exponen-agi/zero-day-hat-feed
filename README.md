@@ -13,7 +13,7 @@ version.
 [![validate](https://github.com/exponen-agi/zero-day-hat-feed/actions/workflows/validate.yml/badge.svg)](https://github.com/exponen-agi/zero-day-hat-feed/actions/workflows/validate.yml)
 ![Status: pre-alpha](https://img.shields.io/badge/status-pre--alpha-orange)
 
-[What an overlay adds](#what-an-overlay-adds) · [How it becomes trusted](#from-draft-to-trusted-release) · [What is here today](#what-is-here-today) · [Verify a release](#verify-a-release) · [Contribute](#contribute-in-15-minutes)
+[Start here](#start-here) · [How it works with Zero-Day Hat](#how-this-repository-works-with-zero-day-hat) · [What an overlay adds](#what-an-overlay-adds) · [How it becomes trusted](#from-draft-to-trusted-release) · [What is here today](#what-is-here-today) · [Verify a release](#verify-a-release) · [Contribute](#contribute-in-15-minutes)
 
 </div>
 
@@ -21,6 +21,82 @@ version.
 > all of them **drafts written by an LLM and not yet reviewed by a person**. The engine knows this and will
 > not let an unreviewed overlay hide any finding. Reviewing these drafts is the most useful contribution right
 > now: see [Contribute](#contribute-in-15-minutes).
+
+## Start here
+
+> [!IMPORTANT]
+> **This repository is data, not a tool.** You do not install or run anything from it. The
+> [Zero-Day Hat engine](https://github.com/exponen-agi/zero-day-hat) downloads and verifies its releases for you.
+
+Two words used on this page:
+
+- An **advisory** is a public notice that a version of a software package has a security bug, such as a CVE or
+  GitHub Advisory (GHSA) entry.
+- An **overlay** is a small file in this repository that adds to one advisory what it usually leaves out: which
+  function is broken, when it can be exploited, and how to fix it.
+
+Pick your path:
+
+| I want to | Go to |
+| :-- | :-- |
+| Try Zero-Day Hat on my code | [Quick start](https://github.com/exponen-agi/zero-day-hat/blob/main/docs/quickstart.md) in the main repository |
+| Decide whether to pilot it | [Evaluate Zero-Day Hat](https://github.com/exponen-agi/zero-day-hat/blob/main/docs/evaluate.md) in the main repository |
+| Review or add an overlay | [Contribute in 15 minutes](#contribute-in-15-minutes) |
+| Check a release's signature | [Verify a release](#verify-a-release) |
+
+## How this repository works with Zero-Day Hat
+
+```text
+ zero-day-hat (main repo)                     zero-day-hat-feed (this repo)
+ the engine you install and run               overlays, reviewed in pull requests
+ ──────────────────────────────               ───────────────────────────────────
+ 1. you run a scan                            3. maintainers write and review overlays
+ 2. engine asks OSV which advisories          4. CI builds and signs a release (tag vX.Y.Z)
+    match your packages                                         │
+ 5. zdh feed-update downloads the release ◄─────────────────────┘
+    and checks signature + hashes locally
+ 6. engine uses reviewed overlays to see
+    whether your code uses the broken part
+```
+
+1. You install and run the engine from the [main repository](https://github.com/exponen-agi/zero-day-hat).
+   Nothing is installed from here.
+2. The engine asks [OSV](https://osv.dev) which advisories exist for the packages your project uses (by name
+   only), then checks your installed versions against them on your machine.
+3. Maintainers here write overlays that add "which function, when exploitable, how to fix" to an advisory ID.
+   Each one is reviewed in a pull request.
+4. When a maintainer pushes a version tag, CI builds a release and signs it.
+5. `zdh feed-update` downloads that release and checks its signature and file hashes on your machine.
+6. The engine uses the reviewed overlays to tell whether your code actually uses the broken part.
+
+**Without the feed** the engine still works, but only as a version matcher: it flags every installed affected
+version, like other scanners. The feed is what lets it say more.
+
+Today step 3 is the gap: the one release, `v0.0.1-rc1`, holds 8 overlays nobody has reviewed yet (see the
+status note above). Step 5 has a caveat while this repository is private, covered in [Use the feed](#use-the-feed).
+
+The main repository's own explanation:
+[How the two repositories work together](https://github.com/exponen-agi/zero-day-hat#how-the-two-repositories-work-together).
+
+## Use the feed
+
+These commands run from a clone of the [main repository](https://github.com/exponen-agi/zero-day-hat), not from
+this one. The engine downloads, verifies and installs a release for you:
+
+```bash
+node packages/cli/src/cli.ts feed-update --tag v0.0.1-rc1
+```
+
+While this repository is private, an anonymous download returns HTTP 404. In that case, download the three release assets
+with access, then install them from the folder. Air-gapped sites use the same command:
+
+```bash
+node packages/cli/src/cli.ts feed-update --from-dir /path/to/release-assets
+```
+
+Full walkthrough: [getting started](https://github.com/exponen-agi/zero-day-hat/blob/main/docs/getting-started.md).
+
+The sections below go deeper.
 
 ## The problem it solves
 
@@ -126,24 +202,6 @@ Step by step: [docs/release-process.md](docs/release-process.md).
 The 8 overlays cover systeminformation, vite, react-server-dom-\*, mongo-express and n8n (npm), and
 apache-superset, apache-airflow and langflow (PyPI). Coverage starts with advisories known to be exploited,
 because that is where a precise answer matters most.
-
-## Use the feed
-
-The engine downloads, verifies and installs a release for you:
-
-```bash
-node packages/cli/src/cli.ts feed-update --tag v0.0.1-rc1
-```
-
-Run it from a clone of the [main repository](https://github.com/exponen-agi/zero-day-hat). While this
-repository is private, an anonymous download returns HTTP 404. In that case, download the three release assets
-with access, then install them from the folder. Air-gapped sites use the same command:
-
-```bash
-node packages/cli/src/cli.ts feed-update --from-dir /path/to/release-assets
-```
-
-Full walkthrough: [getting started](https://github.com/exponen-agi/zero-day-hat/blob/main/docs/getting-started.md).
 
 ## Verify a release
 

@@ -2,6 +2,12 @@
 
 This page points you to the right document for what you want to do.
 
+## New here?
+
+This repository is data for the Zero-Day Hat engine, not a tool you run. Start with
+[README: start here](../README.md#start-here), then
+[how this repository works with Zero-Day Hat](../README.md#how-this-repository-works-with-zero-day-hat).
+
 ## I want to use the feed
 
 | Read | To learn |

@@ -21,6 +21,7 @@ All notable changes to this repository are documented here. The format is based 
 
 ### Changed
 
+- README now opens with a plain-language on-ramp: "Start here" (this repository is data, not a tool, with a pick-your-path table) and "How this repository works with Zero-Day Hat" (a diagram and six steps from scan to signed release). The technical sections follow unchanged. `docs/README.md` gains a "New here?" section.
 - README and docs rewritten: what an overlay adds (with a real before and after), how a draft becomes a trusted signed release, what is here today versus planned, and how to review a draft overlay. New diagrams in `docs/diagrams/`.
 - The release workflow signs `manifest.json` into a Sigstore bundle with a pinned cosign, so
   the engine can verify it. The manifest schema allows a null tier for files that are not
