@@ -11,6 +11,10 @@ affected_symbols:
     symbol: "toBSON"
     kind: function
     note: "In lib/bson.js. Evaluates the submitted string inside a Node vm context. The KEV entry names endpoints that use this method."
+  - package: "mongo-express"
+    symbol: "toSafeBSON"
+    kind: function
+    note: "In lib/bson.js. Wraps toBSON in try/catch. Used for the collection query and projection parameters."
 exploit_conditions:
   - "A mongo-express instance older than the fixed version is running."
   - "The attacker can log in to it. The advisory describes the impact as code execution by any authenticated user."
@@ -39,9 +43,15 @@ evidence:
   - url: https://raw.githubusercontent.com/mongo-express/mongo-express/ea02b364d43f179f191fc91fb9962efdb0843a8d/lib/bson.js
     title: "mongo-express lib/bson.js at the commit the advisory references (toBSON)"
     retrieved: 2026-11-14
+  - url: https://registry.npmjs.org/mongo-express/-/mongo-express-0.53.0.tgz
+    title: "mongo-express 0.53.0 package source (last vulnerable; toSafeBSON calls toBSON)"
+    retrieved: 2026-12-17
+  - url: https://registry.npmjs.org/mongo-express/-/mongo-express-0.54.0.tgz
+    title: "mongo-express 0.54.0 package source (fixed; toBSON uses mongodb-query-parser)"
+    retrieved: 2026-12-17
 tier: warm
 provenance:
   drafted_by: llm
   reviewed_by: []
   reviewed_on: null
-updated: 2026-11-14
+updated: 2026-12-17

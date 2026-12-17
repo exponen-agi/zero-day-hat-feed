@@ -16,7 +16,7 @@ runtime_indicators:
     note: "Installed at an affected version and running as a server."
 exploit_status: exploited_in_wild
 fix:
-  summary: "Upgrade n8n to a fixed version."
+  summary: "Upgrade n8n to 1.120.4 on the 1.120 line, 1.121.1 on the 1.121 line, or 1.122.0 or later."
   min_fixed_versions:
     - ecosystem: npm
       name: "n8n"
@@ -24,6 +24,9 @@ fix:
     - ecosystem: npm
       name: "n8n"
       version: "1.121.1"
+    - ecosystem: npm
+      name: "n8n"
+      version: "1.122.0"
   mitigations:
     - "Allow only fully trusted users to create and edit workflows."
     - "Run n8n with restricted operating system privileges and network access."
@@ -38,9 +41,12 @@ evidence:
   - url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
     title: "CISA Known Exploited Vulnerabilities catalog (JSON feed), entry for CVE-2025-68613"
     retrieved: 2026-11-14
+  - url: https://raw.githubusercontent.com/n8n-io/n8n/n8n%401.122.0/packages/workflow/src/expression-sandboxing.ts
+    title: "n8n 1.122.0 expression-sandboxing.ts (contains the FunctionThisSanitizer fix)"
+    retrieved: 2026-12-17
 tier: warm
 provenance:
   drafted_by: llm
   reviewed_by: []
   reviewed_on: null
-updated: 2026-11-14
+updated: 2026-12-17
