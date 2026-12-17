@@ -19,7 +19,8 @@ affected_symbols:
 exploit_conditions:
   - "An Airflow version below the fix is running."
   - "The example DAGs are loaded, meaning load_examples has not been set to False."
-  - "The attacker is an authenticated user who can trigger a DAG run with their own run configuration."
+  - "The attacker can trigger a DAG run with their own run configuration, through the web UI or the experimental REST API."
+  - "Before 1.10.11 the experimental API default allowed requests without authentication, and installs upgraded from older versions keep that setting."
   - "The command runs as the user of the Airflow worker or scheduler, depending on the executor."
 runtime_indicators:
   - kind: library
@@ -50,9 +51,15 @@ evidence:
   - url: https://raw.githubusercontent.com/apache/airflow/1.10.11/airflow/example_dags/example_trigger_target_dag.py
     title: "Airflow 1.10.11 example_trigger_target_dag.py (after the fix)"
     retrieved: 2026-11-14
+  - url: https://lists.apache.org/api/email.lua?id=r7255cf0be3566f23a768e2a04b40fb09e52fcd1872695428ba9afe91%40%3Cusers.airflow.apache.org%3E
+    title: "Apache Airflow PMC announcement: security fixes in 1.10.11, incl. CVE-2020-11978"
+    retrieved: 2026-12-17
+  - url: https://api.osv.dev/v1/vulns/CVE-2020-13927
+    title: "OSV record CVE-2020-13927 (experimental API allowed unauthenticated requests by default before 1.10.11)"
+    retrieved: 2026-12-17
 tier: warm
 provenance:
   drafted_by: llm
   reviewed_by: []
   reviewed_on: null
-updated: 2026-11-14
+updated: 2026-12-17

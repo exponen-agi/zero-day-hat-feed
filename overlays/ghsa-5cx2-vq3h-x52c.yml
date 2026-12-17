@@ -13,7 +13,7 @@ affected_symbols:
     kind: config
     note: "Installations that kept the default value are the affected ones."
 exploit_conditions:
-  - "A Superset version below the fix is running."
+  - "A Superset version below the fix is running, or 2.1.0 or later in debug or testing mode, which still starts with the default key and only logs a warning."
   - "SECRET_KEY was left at the default value instead of being changed as the installation instructions say."
   - "An attacker who can reach the web interface can then authenticate without valid credentials."
   - "Installations that changed SECRET_KEY are not affected."
@@ -29,7 +29,7 @@ fix:
       name: "apache-superset"
       version: "2.1.0"
   mitigations:
-    - "Set SECRET_KEY to a value that is not the default."
+    - "Set SECRET_KEY to your own strong random value, for example from openssl rand -base64 42, not the shipped default."
 evidence:
   - url: https://osv.dev/vulnerability/GHSA-5cx2-vq3h-x52c
     title: "OSV record GHSA-5cx2-vq3h-x52c"
@@ -40,9 +40,15 @@ evidence:
   - url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
     title: "CISA Known Exploited Vulnerabilities catalog (JSON feed), entry for CVE-2023-27524"
     retrieved: 2026-11-14
+  - url: https://lists.apache.org/api/thread.lua?id=n0ftx60sllf527j7g11kmt24wvof8xyk
+    title: "Apache Superset announcement of CVE-2023-27524 (dev@superset)"
+    retrieved: 2026-12-17
+  - url: https://raw.githubusercontent.com/apache/superset/2.1.0/superset/initialization/__init__.py
+    title: "Superset 2.1.0 check_secret_key (refuses to start with the default key outside debug or testing)"
+    retrieved: 2026-12-17
 tier: warm
 provenance:
   drafted_by: llm
   reviewed_by: []
   reviewed_on: null
-updated: 2026-11-14
+updated: 2026-12-17

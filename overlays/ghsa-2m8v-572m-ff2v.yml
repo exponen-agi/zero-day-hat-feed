@@ -22,9 +22,17 @@ affected_symbols:
     symbol: "processLoad"
     kind: function
     note: "Listed in the vendor advisory as a function whose service parameter must be sanitized."
+  - package: "systeminformation"
+    symbol: "getDynamicData"
+    kind: function
+    note: "Passes its srv argument to services() without a type check in affected versions (lib/index.js in 5.3.0)."
+  - package: "systeminformation"
+    symbol: "getAllData"
+    kind: function
+    note: "Passes its srv argument through getDynamicData() to services() in affected versions (lib/index.js in 5.3.0)."
 exploit_conditions:
   - "The application passes input an attacker controls into one of the listed functions."
-  - "The input is not restricted to a plain string. The advisory says to reject arrays, and that string sanitation works as expected."
+  - "The input can be an array rather than a plain string. The vendor workaround is to accept only strings and reject arrays."
 runtime_indicators:
   - kind: library
     value: "systeminformation"
@@ -48,9 +56,15 @@ evidence:
   - url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
     title: "CISA Known Exploited Vulnerabilities catalog (JSON feed), entry for CVE-2021-21315"
     retrieved: 2026-11-14
+  - url: https://registry.npmjs.org/systeminformation/-/systeminformation-5.3.0.tgz
+    title: "systeminformation 5.3.0 package source (last vulnerable 5.x; getAllData and getDynamicData reach services())"
+    retrieved: 2026-12-17
+  - url: https://registry.npmjs.org/systeminformation/-/systeminformation-5.3.1.tgz
+    title: "systeminformation 5.3.1 package source (fixed; adds string type checks)"
+    retrieved: 2026-12-17
 tier: warm
 provenance:
   drafted_by: llm
   reviewed_by: []
   reviewed_on: null
-updated: 2026-11-14
+updated: 2026-12-17
