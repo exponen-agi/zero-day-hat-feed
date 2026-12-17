@@ -21,6 +21,7 @@ All notable changes to this repository are documented here. The format is based 
 
 ### Changed
 
+- All eight overlays are reviewed (`reviewed_by: [cloudbloqavi]`, 2026-12-17) and moved from tier warm to hot, because each is in CISA KEV. From the next release the engine honours their usage drops.
 - Six draft overlays corrected after checking every claim against OSV, the GitHub Advisory Database, CISA KEV and the packages' own source: missing affected functions (systeminformation `getAllData` and `getDynamicData`, mongo-express `toSafeBSON`), the langflow-base endpoint, the n8n 1.122.0 fix line, and wording on preconditions and mitigations (Superset, Airflow). All eight overlays are still unreviewed: a person signs off with `reviewed_by`.
 - README now opens with a plain-language on-ramp: "Start here" (this repository is data, not a tool, with a pick-your-path table) and "How this repository works with Zero-Day Hat" (a diagram and six steps from scan to signed release). The technical sections follow unchanged. `docs/README.md` gains a "New here?" section.
 - README and docs rewritten: what an overlay adds (with a real before and after), how a draft becomes a trusted signed release, what is here today versus planned, and how to review a draft overlay. New diagrams in `docs/diagrams/`.

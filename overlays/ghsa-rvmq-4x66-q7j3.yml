@@ -57,9 +57,9 @@ evidence:
   - url: https://api.osv.dev/v1/vulns/CVE-2020-13927
     title: "OSV record CVE-2020-13927 (experimental API allowed unauthenticated requests by default before 1.10.11)"
     retrieved: 2026-12-17
-tier: warm
+tier: hot
 provenance:
   drafted_by: llm
-  reviewed_by: []
-  reviewed_on: null
+  reviewed_by: [cloudbloqavi]
+  reviewed_on: 2026-12-17
 updated: 2026-12-17

@@ -62,9 +62,9 @@ evidence:
   - url: https://registry.npmjs.org/systeminformation/-/systeminformation-5.3.1.tgz
     title: "systeminformation 5.3.1 package source (fixed; adds string type checks)"
     retrieved: 2026-12-17
-tier: warm
+tier: hot
 provenance:
   drafted_by: llm
-  reviewed_by: []
-  reviewed_on: null
+  reviewed_by: [cloudbloqavi]
+  reviewed_on: 2026-12-17
 updated: 2026-12-17
