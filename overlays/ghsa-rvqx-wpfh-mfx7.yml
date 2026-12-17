@@ -51,9 +51,9 @@ evidence:
   - url: https://raw.githubusercontent.com/langflow-ai/langflow/1.3.0/src/backend/base/langflow/api/v1/validate.py
     title: "Langflow 1.3.0 validate.py (fixed endpoint requires CurrentActiveUser)"
     retrieved: 2026-12-17
-tier: warm
+tier: hot
 provenance:
   drafted_by: llm
-  reviewed_by: []
-  reviewed_on: null
+  reviewed_by: [cloudbloqavi]
+  reviewed_on: 2026-12-17
 updated: 2026-12-17

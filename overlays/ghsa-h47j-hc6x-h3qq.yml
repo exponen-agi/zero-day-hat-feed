@@ -49,9 +49,9 @@ evidence:
   - url: https://registry.npmjs.org/mongo-express/-/mongo-express-0.54.0.tgz
     title: "mongo-express 0.54.0 package source (fixed; toBSON uses mongodb-query-parser)"
     retrieved: 2026-12-17
-tier: warm
+tier: hot
 provenance:
   drafted_by: llm
-  reviewed_by: []
-  reviewed_on: null
+  reviewed_by: [cloudbloqavi]
+  reviewed_on: 2026-12-17
 updated: 2026-12-17

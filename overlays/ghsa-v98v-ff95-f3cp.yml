@@ -44,9 +44,9 @@ evidence:
   - url: https://raw.githubusercontent.com/n8n-io/n8n/n8n%401.122.0/packages/workflow/src/expression-sandboxing.ts
     title: "n8n 1.122.0 expression-sandboxing.ts (contains the FunctionThisSanitizer fix)"
     retrieved: 2026-12-17
-tier: warm
+tier: hot
 provenance:
   drafted_by: llm
-  reviewed_by: []
-  reviewed_on: null
+  reviewed_by: [cloudbloqavi]
+  reviewed_on: 2026-12-17
 updated: 2026-12-17

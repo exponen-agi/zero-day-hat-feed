@@ -46,9 +46,9 @@ evidence:
   - url: https://raw.githubusercontent.com/apache/superset/2.1.0/superset/initialization/__init__.py
     title: "Superset 2.1.0 check_secret_key (refuses to start with the default key outside debug or testing)"
     retrieved: 2026-12-17
-tier: warm
+tier: hot
 provenance:
   drafted_by: llm
-  reviewed_by: []
-  reviewed_on: null
+  reviewed_by: [cloudbloqavi]
+  reviewed_on: 2026-12-17
 updated: 2026-12-17

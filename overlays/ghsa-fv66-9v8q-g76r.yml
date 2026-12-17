@@ -69,9 +69,9 @@ evidence:
   - url: https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components
     title: "React blog: Critical Security Vulnerability in React Server Components"
     retrieved: 2026-11-14
-tier: warm
+tier: hot
 provenance:
   drafted_by: llm
-  reviewed_by: []
-  reviewed_on: null
-updated: 2026-11-14
+  reviewed_by: [cloudbloqavi]
+  reviewed_on: 2026-12-17
+updated: 2026-12-17
