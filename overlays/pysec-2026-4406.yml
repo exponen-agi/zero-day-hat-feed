@@ -1,0 +1,48 @@
+schema_version: 1
+id: PYSEC-2026-4406
+aliases:
+  - CVE-2026-120506
+  - GHSA-x24x-6cph-g679
+packages:
+  - ecosystem: PyPI
+    name: "orjson"
+affected_symbols:
+  - package: "orjson"
+    symbol: "dumps"
+    kind: function
+    note: "Closing a nested array writes the ] byte without checking that space remains in the output buffer."
+exploit_conditions:
+  - "The application calls orjson.dumps in the default compact format on nested lists whose contents an attacker controls."
+  - "The contents can use up the space reserved for closing brackets, so ] is written past the buffer; release builds do not check the bound."
+  - "The result is heap corruption, which can crash the process."
+runtime_indicators:
+  - kind: library
+    value: "orjson"
+    note: "Loaded in a process that serializes nested data containing outside input."
+exploit_status: unknown
+fix:
+  summary: "No fixed orjson release exists. Move off orjson, or to the meteorjson fork as a stopgap."
+  min_fixed_versions: []
+  mitigations:
+    - "No fixed orjson release exists; 3.13.0, the latest on PyPI, is affected. Do not downgrade: older releases may also be affected."
+    - "Replace orjson with the standard library json module or jiter where their speed and API are enough."
+    - "Stopgap: the Trail of Bits fork meteorjson keeps the orjson 3.13 API and, per its article, fixes the bugs it disclosed. It is maintained only until 2027-05-31."
+evidence:
+  - url: https://api.osv.dev/v1/vulns/PYSEC-2026-4406
+    title: "OSV record PYSEC-2026-4406 (JSON)"
+    retrieved: 2026-12-21
+  - url: https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/
+    title: "Trail of Bits, Unpatched critical vulnerabilities in orjson (2026-12-10): no patched release, affected series, mitigations"
+    retrieved: 2026-12-21
+  - url: https://raw.githubusercontent.com/ijl/orjson/bd00937c5c46ab20eb5d7fe1cfc034b906c4578f/src/serialize/writer/byteswriter.rs
+    title: "orjson source, src/serialize/writer/byteswriter.rs at bd00937 (array_close checked only by debug_assert)"
+    retrieved: 2026-12-21
+  - url: https://pypi.org/pypi/meteorjson/json
+    title: "PyPI metadata for meteorjson (Trail of Bits fork of orjson, latest 3.13.0)"
+    retrieved: 2026-12-21
+tier: warm
+provenance:
+  drafted_by: llm
+  reviewed_by: []
+  reviewed_on: null
+updated: 2026-12-21

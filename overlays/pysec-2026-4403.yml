@@ -1,0 +1,50 @@
+schema_version: 1
+id: PYSEC-2026-4403
+aliases:
+  - CVE-2026-111182
+  - GHSA-8w9h-qcf8-jg86
+packages:
+  - ecosystem: PyPI
+    name: "orjson"
+affected_symbols:
+  - package: "orjson"
+    symbol: "loads"
+    kind: function
+    note: "The decoder's object-key cache is keyed by a 64-bit hash alone, so a colliding key is replaced by a cached one."
+exploit_conditions:
+  - "The application parses JSON with orjson.loads and an attacker controls at least one object key, fully or as a suffix."
+  - "A forged key can take the place of another key in the same document, or of a key cached from an earlier document in the same process."
+  - "Most harmful when a parsed field decides access, for example a JWT claim; a signature over the original bytes does not prevent it."
+  - "From reading pyobject.rs: the cache is used only on CPython with the GIL and only for keys of 64 bytes or less; free-threaded builds skip it."
+runtime_indicators:
+  - kind: library
+    value: "orjson"
+    note: "Loaded in a process that parses JSON from outside input."
+exploit_status: poc_public
+fix:
+  summary: "No fixed orjson release exists. Move off orjson, or to the meteorjson fork as a stopgap."
+  min_fixed_versions: []
+  mitigations:
+    - "No fixed orjson release exists; 3.13.0, the latest on PyPI, is affected. Do not downgrade: older releases may also be affected."
+    - "Replace orjson with the standard library json module or jiter where their speed and API are enough."
+    - "Stopgap: the Trail of Bits fork meteorjson keeps the orjson 3.13 API and, per its article, fixes the bugs it disclosed. It is maintained only until 2027-05-31."
+    - "Do not use a field from orjson.loads for an access decision until orjson is replaced."
+evidence:
+  - url: https://api.osv.dev/v1/vulns/PYSEC-2026-4403
+    title: "OSV record PYSEC-2026-4403 (JSON)"
+    retrieved: 2026-12-21
+  - url: https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/
+    title: "Trail of Bits, Unpatched critical vulnerabilities in orjson (2026-12-10): no patched release, affected series, mitigations"
+    retrieved: 2026-12-21
+  - url: https://raw.githubusercontent.com/ijl/orjson/bd00937c5c46ab20eb5d7fe1cfc034b906c4578f/src/deserialize/pyobject.rs
+    title: "orjson source, src/deserialize/pyobject.rs at bd00937 (key cache keyed by xxh3 hash)"
+    retrieved: 2026-12-21
+  - url: https://pypi.org/pypi/meteorjson/json
+    title: "PyPI metadata for meteorjson (Trail of Bits fork of orjson, latest 3.13.0)"
+    retrieved: 2026-12-21
+tier: warm
+provenance:
+  drafted_by: llm
+  reviewed_by: []
+  reviewed_on: null
+updated: 2026-12-21
