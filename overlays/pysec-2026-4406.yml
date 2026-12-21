@@ -40,9 +40,9 @@ evidence:
   - url: https://pypi.org/pypi/meteorjson/json
     title: "PyPI metadata for meteorjson (Trail of Bits fork of orjson, latest 3.13.0)"
     retrieved: 2026-12-21
-tier: warm
+tier: hot
 provenance:
   drafted_by: llm
-  reviewed_by: []
-  reviewed_on: null
+  reviewed_by: [cloudbloqavi]
+  reviewed_on: 2026-12-21
 updated: 2026-12-21
