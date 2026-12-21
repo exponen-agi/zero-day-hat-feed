@@ -1,0 +1,51 @@
+schema_version: 1
+id: PYSEC-2026-4404
+aliases:
+  - CVE-2026-111186
+  - GHSA-gxwc-9pfr-x84p
+packages:
+  - ecosystem: PyPI
+    name: "orjson"
+affected_symbols:
+  - package: "orjson"
+    symbol: "dumps"
+    kind: function
+    note: "Serializing a list or tuple reserves a fixed amount of space per item; strings can use the space later numbers need."
+exploit_conditions:
+  - "The application calls orjson.dumps in the default compact format on a list or tuple whose contents an attacker controls."
+  - "The list holds strings followed by numbers, so the numbers are written past the reserved space; release builds do not check the bound."
+  - "Effects range from a crash to leaking data from an earlier request in the output; heap corruption may allow code execution."
+runtime_indicators:
+  - kind: library
+    value: "orjson"
+    note: "Loaded in a process that serializes data containing outside input, for example a web API response."
+exploit_status: unknown
+fix:
+  summary: "No fixed orjson release exists. Move off orjson, or to the meteorjson fork as a stopgap."
+  min_fixed_versions: []
+  mitigations:
+    - "No fixed orjson release exists; 3.13.0, the latest on PyPI, is affected. Do not downgrade: older releases may also be affected."
+    - "Replace orjson with the standard library json module or jiter where their speed and API are enough."
+    - "Stopgap: the Trail of Bits fork meteorjson keeps the orjson 3.13 API and, per its article, fixes the bugs it disclosed. It is maintained only until 2027-05-31."
+evidence:
+  - url: https://api.osv.dev/v1/vulns/PYSEC-2026-4404
+    title: "OSV record PYSEC-2026-4404 (JSON)"
+    retrieved: 2026-12-21
+  - url: https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/
+    title: "Trail of Bits, Unpatched critical vulnerabilities in orjson (2026-12-10): no patched release, affected series, mitigations"
+    retrieved: 2026-12-21
+  - url: https://raw.githubusercontent.com/ijl/orjson/6737895a1a4e3e26df0569a40147893a786f9a58/src/serialize/writer/container.rs
+    title: "orjson source, src/serialize/writer/container.rs at 6737895 (per-item reserve for arrays)"
+    retrieved: 2026-12-21
+  - url: https://raw.githubusercontent.com/ijl/orjson/bd00937c5c46ab20eb5d7fe1cfc034b906c4578f/src/serialize/writer/num.rs
+    title: "orjson source, src/serialize/writer/num.rs at bd00937 (float write checked only by debug_assert)"
+    retrieved: 2026-12-21
+  - url: https://pypi.org/pypi/meteorjson/json
+    title: "PyPI metadata for meteorjson (Trail of Bits fork of orjson, latest 3.13.0)"
+    retrieved: 2026-12-21
+tier: warm
+provenance:
+  drafted_by: llm
+  reviewed_by: []
+  reviewed_on: null
+updated: 2026-12-21

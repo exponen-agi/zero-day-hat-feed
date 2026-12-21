@@ -1,0 +1,49 @@
+schema_version: 1
+id: PYSEC-2026-4405
+aliases:
+  - CVE-2026-111189
+  - GHSA-xx49-6mph-j9xm
+packages:
+  - ecosystem: PyPI
+    name: "orjson"
+affected_symbols:
+  - package: "orjson"
+    symbol: "loads"
+    kind: function
+    note: "Reads the buffer of a memoryview argument without checking whether the view was released."
+exploit_conditions:
+  - "The application passes a memoryview to orjson.loads, and that view can be released and its memory freed before or while it is decoded."
+  - "Effects are a crash, or data from another request appearing in the result if the memory was reused."
+  - "Calls that pass bytes or str are not affected by this bug."
+runtime_indicators:
+  - kind: library
+    value: "orjson"
+    note: "Loaded in a process that decodes JSON from memoryview buffers."
+exploit_status: unknown
+fix:
+  summary: "No fixed orjson release exists. Move off orjson, or to the meteorjson fork as a stopgap."
+  min_fixed_versions: []
+  mitigations:
+    - "No fixed orjson release exists; 3.13.0, the latest on PyPI, is affected. Do not downgrade: older releases may also be affected."
+    - "Replace orjson with the standard library json module or jiter where their speed and API are enough."
+    - "Stopgap: the Trail of Bits fork meteorjson keeps the orjson 3.13 API and, per its article, fixes the bugs it disclosed. It is maintained only until 2027-05-31."
+    - "Pass bytes rather than a memoryview to orjson.loads, for example bytes(view), while the view is known to be valid."
+evidence:
+  - url: https://api.osv.dev/v1/vulns/PYSEC-2026-4405
+    title: "OSV record PYSEC-2026-4405 (JSON)"
+    retrieved: 2026-12-21
+  - url: https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/
+    title: "Trail of Bits, Unpatched critical vulnerabilities in orjson (2026-12-10): no patched release, affected series, mitigations"
+    retrieved: 2026-12-21
+  - url: https://raw.githubusercontent.com/ijl/orjson/bd00937c5c46ab20eb5d7fe1cfc034b906c4578f/src/ffi/pymemoryview.rs
+    title: "orjson source, src/ffi/pymemoryview.rs at bd00937 (buffer read without a release check)"
+    retrieved: 2026-12-21
+  - url: https://pypi.org/pypi/meteorjson/json
+    title: "PyPI metadata for meteorjson (Trail of Bits fork of orjson, latest 3.13.0)"
+    retrieved: 2026-12-21
+tier: warm
+provenance:
+  drafted_by: llm
+  reviewed_by: []
+  reviewed_on: null
+updated: 2026-12-21
