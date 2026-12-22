@@ -81,14 +81,16 @@ evidence:
     retrieved: 2026-11-14
 provenance:
   drafted_by: llm
-  reviewed_by: []                 # empty: unreviewed, so this overlay cannot hide a finding
-  reviewed_on: null
+  reviewed_by: [cloudbloqavi]     # empty would mean unreviewed: the overlay could not hide a finding
+  reviewed_on: 2026-12-17
 ```
 
-With feed `v0.0.1-rc1`, a repository that calls `inetLatency` gets a usage pass. A
-repository that never imports `systeminformation` would get a usage drop, but because this
-overlay is unreviewed the engine reports "overlay GHSA-2m8v-572m-ff2v is unreviewed, so its
-drop is not honoured" and keeps the finding surfaced.
+With the signed feed `v0.0.1-rc2`, a repository that calls `inetLatency` or `getAllData` gets
+a usage pass with the file and line. A repository where `systeminformation` is a direct
+dependency that nothing else requires and nothing imports gets a usage drop, with the reason
+logged. With feed `v0.0.1-rc1`, when this overlay was unreviewed, the engine reported
+"overlay GHSA-2m8v-572m-ff2v is unreviewed, so its drop is not honoured" and kept the finding
+surfaced.
 
 ## Full example (fictional)
 

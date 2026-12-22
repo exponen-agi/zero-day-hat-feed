@@ -44,6 +44,9 @@ person has checked the evidence and filled `reviewed_by` and `reviewed_on`.
 - The engine does not let an unreviewed overlay drop a finding. Which fields it reads:
   [overlay-format.md](overlay-format.md#used-by-the-engine-today).
 
+Today all 12 overlays in `overlays/` are `drafted_by: llm`, and a maintainer has reviewed
+every one. The field stays `llm` after review, so it records who wrote the first draft.
+
 ## Reviewers
 
 A reviewer opens every link, confirms each claim, and rejects anything the sources do not

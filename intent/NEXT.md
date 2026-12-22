@@ -1,6 +1,6 @@
 # Next steps
 
-> **Resume here.** The ordered list of what to do next in this repo. Last updated 2026-12-10.
+> **Resume here.** The ordered list of what to do next in this repo. Last updated 2026-12-22.
 > The cross-repo order, the decisions and the reasoning are in the main repo's
 > [`intent/NEXT.md`](https://github.com/exponen-agi/zero-day-hat/blob/main/intent/NEXT.md).
 > This file only lists the feed repo's own steps and what each one waits on.
@@ -17,11 +17,16 @@
   `manifest.json` passes `schemas/bundle-manifest.schema.json`, and the tarball's SHA-256
   equals `bundle_sha256`. The README's `cosign verify-blob` command printed "Verified OK"
   (cosign v3.1.4). The engine's `zdh feed-update --from-dir` and `feed-status` also returned
-  `signature_verified: true`. Not tested: `zdh feed-update` downloading from GitHub (the repo
-  is private, so release downloads need credentials). Still open: whether to keep or delete
+  `signature_verified: true`. `zdh feed-update` downloading from GitHub was not tested then, while the repo was private.
+  Both repos are public now, and on 2026-12-22 `zdh feed-update --tag v0.0.1-rc3` downloaded
+  and verified rc3 with no token. Still open: whether to keep or delete
   the test release and tag.
-- **Release caveat.** The `v0.0.1-rc1` release holds the eight unreviewed LLM-drafted overlays
-  (F-08), so it must not be treated as a reviewed feed.
+- **Releases since F-03.** `v0.0.1-rc2` (2026-12-21) holds the eight reviewed overlays.
+  `v0.0.1-rc3` (2026-12-22, built from `9be6ae6`) holds all 12 reviewed overlays and is the
+  latest. Both are pre-releases with tags pushed by hand. The engine verified rc3 on 2026-12-22:
+  signature verified, signer `release.yml@refs/tags/v0.0.1-rc3`, tiers hot 12, warm 0, cold 0.
+  `zdh feed-update` without `--tag` skips pre-releases, so name the tag or use `--from-dir`.
+  `v0.0.1-rc1` holds the unreviewed drafts and must not be treated as a reviewed feed.
 
 ## Steps that wait on the main repo
 
@@ -36,13 +41,17 @@
 
 | ID | Task | Notes |
 | :-- | :-- | :-- |
-| F-08 | **Drafted, waiting on your review.** Eight overlays are in `overlays/`, all `drafted_by: llm`, unreviewed, tier warm. Review each against its evidence links, then set `reviewed_by`, `reviewed_on` and tier hot (all eight are in KEV). Points to check first are listed below | A person must do the review. Do not cut a release before it |
+| F-08 | ~~Review the eight drafted overlays.~~ **Done 2026-12-17.** Six drafts corrected in PR #16, all eight signed off in PR #17 (`reviewed_by: [cloudbloqavi]`, tier warm to hot, all in KEV), shipped in `v0.0.1-rc2`. Four orjson overlays (PYSEC-2026-4403 to -4406) drafted in PR #18 and signed off in PR #19 on 2026-12-21 (tier hot), shipped in `v0.0.1-rc3`. Open follow-ups: a systeminformation 4.34.11 backport entry, and separate overlays for Next.js GHSA-9qr9-h5gf-34mp and the `n8n-workflow` package | Nothing |
 | F-09 | Decide how the pipeline opens pull requests here | Recommended: a GitHub App with only pull-request and contents-on-branch permission, not a personal token. Needed before the cron pipeline in the main repo can run |
 | F-10 | Add a tier script with the promote and demote rules from `docs/tiers.md`, with every change logged | Thresholds are still to be tuned. Wait for real overlays |
 | F-11 | Define the archive pack format for cold overlays and how a client fetches one by ID | Only after a cold tier exists |
 | F-12 | **Done 2026-11-14.** `scripts/check_evidence_urls.py`, run in CI with `continue-on-error` | Its first run on GitHub has not been seen yet |
 
 ### What to check when reviewing the first overlays (F-08)
+
+Settled in PR #16 (2026-12-17); kept as a record. n8n publishes 1.120.4, 1.121.1 and 1.122.0,
+each of which carries the fix. Airflow publishes 1.10.11, the release Apache recommends, not
+the release candidate. The points as they were raised:
 
 - `ghsa-v98v-ff95-f3cp` (n8n): OSV gives fixed versions 1.120.4 and 1.121.1, and the overlay
   uses those. The advisory prose names 1.122.0. Decide which to publish.
@@ -69,10 +78,13 @@
 
 ## Known gaps
 
-- `min_engine_version` in the bundle builder is the placeholder `0.0.0`. The `v0.0.1-rc1`
-  manifest carries it.
+- `min_engine_version` in the bundle builder is the placeholder `0.0.0`. Every manifest
+  so far, `v0.0.1-rc1` to `v0.0.1-rc3`, carries it.
 - `rules/` is empty.
-- No overlay has been reviewed by a person yet (F-08).
+- All 12 overlays were reviewed by the same single maintainer. Two-person review needs a second
+  maintainer.
+- How much noise the feed removes on real repositories is not measured yet (pilot N-07 in the
+  main repo).
 
 ## How to resume
 

@@ -12,7 +12,7 @@ release was built from this repository.
 | Pull request checks (`validate` workflow) | **Works today** |
 | Signed release on a pushed tag (`release` workflow) | **Works today.** First run on 2026-12-10 |
 | Engine verifies the release before use | **Works today** |
-| Reviewed overlays in a release | **Planned.** The current release holds only unreviewed drafts (see below) |
+| Reviewed overlays in a release | **Works today.** Since `v0.0.1-rc2`. The latest, `v0.0.1-rc3`, holds 12 reviewed overlays (see below) |
 | Automated drafting job that opens pull requests | **Planned.** No such pipeline exists in the main repository yet. The first overlays were drafted in an agent session and merged by pull request |
 
 ## Steps
@@ -60,24 +60,34 @@ bundle and each overlay through those hashes. The tarball itself has no separate
 | `manifest.json.sigstore.json` | Sigstore bundle over `manifest.json` |
 | `zero-day-hat-feed-<version>.tar.gz` | The files from `overlays/`, `rules/` and `watchlist/` |
 
-## First release: v0.0.1-rc1
+## Release history
+
+All releases so far are pre-releases. A maintainer pushed each tag by hand, and `release.yml`
+signed it. The engine verified each one.
+
+| Tag | Date | Overlays |
+| :-- | :-- | :-- |
+| `v0.0.1-rc3` (latest) | 2026-12-22 | 12, all reviewed, all tier hot. Built from `9be6ae6` |
+| `v0.0.1-rc2` | 2026-12-21 | 8, all reviewed (PR #16 corrections, #17 sign-off), all tier hot. Built from `f2c5dfd` |
+| `v0.0.1-rc1` | 2026-12-10 | 8, all unreviewed LLM drafts, tier warm |
+
+`min_engine_version` is the placeholder `0.0.0` in every manifest so far.
+
+### First release: v0.0.1-rc1
 
 - The tag `v0.0.1-rc1` was pushed on 2026-12-10. The `release` workflow (run 48481417273)
   succeeded at every step and published a pre-release with the three assets above.
 - The signature was checked with the README's cosign command, with sigstore-python
   (`sigstore verify github`), and by the engine (`zdh feed-update --from-dir`, then
   `zdh feed-status` printed `signature verified: yes`).
-- The repository is private, so downloading release assets needs GitHub credentials. The
-  engine's download path from GitHub was not tested against this release. Its
-  `--from-dir` path was.
-- **It is not a reviewed feed.** It holds 8 overlays, and all of them are LLM drafts that no
-  person has reviewed yet. The engine does not let an unreviewed overlay hide a finding: a
-  drop such an overlay would cause is reported as unknown and the finding stays surfaced.
-  See the main repository's
+- The repository was private then, so downloading release assets needed GitHub credentials,
+  and only the engine's `--from-dir` path was tested. Both repositories are public now, and
+  on 2026-12-22 `zdh feed-update --tag v0.0.1-rc3` downloaded and verified rc3 with no token.
+- **It was not a reviewed feed.** Its 8 overlays were LLM drafts that no person had reviewed.
+  The engine does not let an unreviewed overlay hide a finding: a drop such an overlay would
+  cause is reported as unknown and the finding stays surfaced. See the main repository's
   [filtering pipeline](https://github.com/exponen-agi/zero-day-hat/blob/main/docs/filtering-pipeline.md).
-  Reviewing them is the most useful contribution right now:
-  [CONTRIBUTING.md](../CONTRIBUTING.md#review-an-overlay).
-- `min_engine_version` in its manifest is the placeholder `0.0.0`.
+  `v0.0.1-rc2` replaced it with the reviewed versions.
 
 ## Rebuild a release yourself
 
@@ -87,21 +97,21 @@ The same commit gives the same tarball bytes, and with the same `--generated-at`
 repository, with `OUT` set to an empty scratch directory:
 
 ```sh
-git fetch origin tag v0.0.1-rc1
+git fetch origin tag v0.0.1-rc3
 mkdir -p "$OUT/src"
-git archive v0.0.1-rc1 | tar -x -C "$OUT/src"
-python3 scripts/build_bundle.py --root "$OUT/src" --feed-version 0.0.1-rc1 \
-  --generated-at 2026-12-10T05:41:19Z --out "$OUT/dist"
+git archive v0.0.1-rc3 | tar -x -C "$OUT/src"
+python3 scripts/build_bundle.py --root "$OUT/src" --feed-version 0.0.1-rc3 \
+  --generated-at 2026-12-22T05:44:49Z --out "$OUT/dist"
 (cd "$OUT/dist" && sha256sum *)
 ```
 
-Run on 2026-12-10 with Python 3.13 (the workflow uses 3.12), the last two commands printed:
+Run on 2026-12-22 with Python 3.13 (the workflow uses 3.12), the last two commands printed:
 
 ```text
-wrote .../dist/zero-day-hat-feed-0.0.1-rc1.tar.gz
+wrote .../dist/zero-day-hat-feed-0.0.1-rc3.tar.gz
 wrote .../dist/manifest.json
-a7cc08bbd6873c8098b19ec936f1dd2c2b19d2f72c5a0e1a4feb4e172dc582d2  manifest.json
-930feb2872c3c8b47ce32ce4852950ccbcc6b5d354d67be14aad95322bd3ca5a  zero-day-hat-feed-0.0.1-rc1.tar.gz
+4e6f6dbdf42636dc7460d3a9da2d22bb04219a7d3a786f3320f101f5eab24430  manifest.json
+567463f8d596e016d6fa9fcde590fe2f58f399d9c3f9b764752736bea82d7c4f  zero-day-hat-feed-0.0.1-rc3.tar.gz
 ```
 
 Both hashes match the published release assets. The `--generated-at` value is the
