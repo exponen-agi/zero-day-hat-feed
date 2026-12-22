@@ -8,11 +8,11 @@ This repository holds reviewed data, so the bar is evidence, not volume. Read
 
 ## What to contribute
 
-- **A review of an existing overlay.** The most useful contribution right now. See
-  [Review an overlay](#review-an-overlay).
 - **An overlay** for one advisory: affected symbols, exploit conditions, runtime
   indicators, exploit status and fix guidance. Format:
-  [docs/overlay-format.md](docs/overlay-format.md).
+  [docs/overlay-format.md](docs/overlay-format.md). With a re-check, the most useful
+  contribution right now.
+- **A review or re-check of an overlay.** See [Review an overlay](#review-an-overlay).
 - **A rule** in the draft format: [docs/rule-format.md](docs/rule-format.md). Planned: the
   engine does not read rules yet.
 - **A watchlist item** for something disclosed without an advisory ID yet. Planned: no
@@ -43,10 +43,11 @@ characters, body explains why.
 
 ## Review an overlay
 
-All 8 overlays in `overlays/` are LLM drafts that no person has reviewed. They ship in the
-signed pre-release `v0.0.1-rc1`, but the engine will not let them hide a finding until they
-are reviewed ([why](docs/overlay-format.md#used-by-the-engine-today)). To list the
-unreviewed ones:
+No unreviewed drafts remain: all 12 overlays in `overlays/` are reviewed and ship in the
+signed pre-release `v0.0.1-rc3`. New drafts need a review before the engine lets them hide a
+finding ([why](docs/overlay-format.md#used-by-the-engine-today)). Use this checklist for
+them, and to re-check an existing overlay. To list unreviewed overlays (today it prints
+nothing):
 
 ```sh
 grep -l "reviewed_by: \[\]" overlays/*.yml
@@ -74,15 +75,15 @@ hold, fix it with a source, or remove it and say why in the pull request.
 
 ## Local checks
 
-Run these from the repository root. Results from a run on 2026-12-10:
+Run these from the repository root. Results from a run on 2026-12-22:
 
 | Command | Result |
 | :-- | :-- |
-| `python3 scripts/check_evidence.py overlays rules` | `checked 8 file(s), 0 problem(s)` |
+| `python3 scripts/check_evidence.py overlays rules` | `checked 12 file(s), 0 problem(s)` |
 | `python3 -m unittest discover -s tests` | `Ran 29 tests ... OK` |
 | `node scripts/check-doc-coherence.js --strict` | `doc-coherence: 34 docs scanned, 3 facts, no drift.` |
 | `uvx check-jsonschema --schemafile schemas/overlay.schema.json overlays/*.yml` (optional, needs `uv`) | `ok -- validation done` |
-| `python3 scripts/check_evidence_urls.py overlays rules` (optional, needs network) | `checked 8 file(s), 21 distinct url(s), 0 problem(s), 0 warning(s)` |
+| `python3 scripts/check_evidence_urls.py overlays rules` (optional, needs network) | `checked 12 file(s), 42 distinct url(s), 0 problem(s), 0 warning(s)` |
 
 CI runs all of these, plus YAML lint, in the `validate` workflow. The evidence URL check is
 non-blocking in CI, because a source being down must not block a merge. The schemas in

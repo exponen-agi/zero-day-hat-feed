@@ -38,3 +38,12 @@ never removes an overlay's content, only its place in the default download.
 
 Each tier change appears in the pull request description with the reason, and in the
 overlay's `updated` field. Format of the field: [overlay-format.md](overlay-format.md).
+
+Changes so far, all from warm to hot, by hand:
+
+| Pull request | Overlays | Reason |
+| :-- | :-- | :-- |
+| #17 | The 8 CISA KEV overlays | Exploited in the wild |
+| #19 | The 4 orjson overlays (PYSEC-2026-4403 to -4406) | Disclosed 2026-12-10 with no fixed release, and matched by a client scan |
+
+Today all 12 overlays are hot, and none is warm or cold.

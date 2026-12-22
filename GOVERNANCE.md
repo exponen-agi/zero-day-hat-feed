@@ -12,10 +12,10 @@ small.
   respond to security reports. Maintainers are listed in [CODEOWNERS](.github/CODEOWNERS).
 - **Contributors** propose changes by pull request. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-**Today.** [CODEOWNERS](.github/CODEOWNERS) lists one maintainer, so a second maintainer
-cannot review rule changes yet, and no person has reviewed the 8 LLM-drafted overlays
-(their `reviewed_by` is empty). The policy below stands. The engine does not let an
-unreviewed overlay hide a finding.
+**Today.** [CODEOWNERS](.github/CODEOWNERS) lists one maintainer. That maintainer has
+reviewed all 12 LLM-drafted overlays. Two-person review is not possible yet: a second
+maintainer cannot review rule changes, or review the reviewer. The policy below stands. The
+engine does not let an unreviewed overlay hide a finding.
 
 ## Decisions
 

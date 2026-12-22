@@ -24,6 +24,7 @@ All notable changes to this repository are documented here. The format is based 
 
 ### Changed
 
+- Docs describe the reviewed feed: 12 reviewed overlays in tier hot, releases `v0.0.1-rc2` and `v0.0.1-rc3` (latest) with the rc3 signer and a re-run rebuild check, the tier changes in PRs #17 and #19, a usage drop that the reviewed systeminformation overlay now causes, and adding or re-checking an overlay as the most useful contribution. The overlay diagram shows the reviewed state.
 - The four orjson overlays (PYSEC-2026-4403 to -4406) are reviewed (`reviewed_by: [cloudbloqavi]`,
   2026-12-21) and moved from tier warm to hot: disclosed 2026-12-10 with no fixed release, and matched by a
   client scan (immich).

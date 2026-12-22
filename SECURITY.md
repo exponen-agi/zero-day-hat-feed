@@ -27,9 +27,9 @@ volunteer-run project and no response time is promised yet.
 
 ## Supported versions
 
-One signed pre-release exists, `v0.0.1-rc1`. Its overlays are all unreviewed LLM drafts
-(see [docs/release-process.md](docs/release-process.md#first-release-v001-rc1)). Only the
-latest release is supported.
+The latest signed pre-release is `v0.0.1-rc3`, with 12 reviewed overlays (see
+[docs/release-process.md](docs/release-process.md#release-history)). Only the latest release
+is supported.
 
 ## Not security issues
 

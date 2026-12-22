@@ -17,10 +17,10 @@ version.
 
 </div>
 
-> **Status: pre-alpha.** One signed pre-release exists (`v0.0.1-rc1`, 2026-12-10). It holds 8 overlays,
-> all of them **drafts written by an LLM and not yet reviewed by a person**. The engine knows this and will
-> not let an unreviewed overlay hide any finding. Reviewing these drafts is the most useful contribution right
-> now: see [Contribute](#contribute-in-15-minutes).
+> **Status: pre-alpha.** The latest signed pre-release is `v0.0.1-rc3` (2026-12-22). It holds 12 overlays.
+> Each was drafted by an LLM and **reviewed by a maintainer** against its evidence links. The feed is still
+> small, and how much noise it removes on real repositories is not measured yet. Adding or re-checking an
+> overlay is the most useful contribution right now: see [Contribute](#contribute-in-15-minutes).
 
 ## Start here
 
@@ -72,8 +72,8 @@ Pick your path:
 **Without the feed** the engine still works, but only as a version matcher: it flags every installed affected
 version, like other scanners. The feed is what lets it say more.
 
-Today step 3 is the gap: the one release, `v0.0.1-rc1`, holds 8 overlays nobody has reviewed yet (see the
-status note above). Step 5 has a caveat while this repository is private, covered in [Use the feed](#use-the-feed).
+Today step 3 covers 12 advisories, all reviewed by one maintainer (see the status note above). Step 5 has a
+caveat while this repository is private, covered in [Use the feed](#use-the-feed).
 
 The main repository's own explanation:
 [How the two repositories work together](https://github.com/exponen-agi/zero-day-hat#how-the-two-repositories-work-together).
@@ -84,8 +84,11 @@ These commands run from a clone of the [main repository](https://github.com/expo
 this one. The engine downloads, verifies and installs a release for you:
 
 ```bash
-node packages/cli/src/cli.ts feed-update --tag v0.0.1-rc1
+node packages/cli/src/cli.ts feed-update --tag v0.0.1-rc3
 ```
+
+Name the tag. Without `--tag`, the engine asks for the latest full release, and every release so far is a
+pre-release.
 
 While this repository is private, an anonymous download returns HTTP 404. In that case, download the three release assets
 with access, then install them from the folder. Air-gapped sites use the same command:
@@ -116,7 +119,7 @@ This repository stores exactly that extra layer, one small file per advisory, ca
 
 ## What an overlay adds
 
-<img src="docs/diagrams/overlay-before-after.svg" alt="Left: the upstream advisory says systeminformation below 5.3.1 is affected, so every repository with it gets an alert. Right: the overlay adds the four vulnerable functions, the exploit condition, that it is exploited in the wild, the fix and a mitigation, with evidence links. Bottom: a repository that calls inetLatency is surfaced with the line number; one that never imports the package can be dropped with a logged reason once the overlay is reviewed." width="100%">
+<img src="docs/diagrams/overlay-before-after.svg" alt="Left: the upstream advisory says systeminformation below 5.3.1 is affected, so every repository with it gets an alert. Right: the overlay adds the six vulnerable functions, the exploit condition, that it is exploited in the wild, the fix and a mitigation, with evidence links, and that a maintainer reviewed it. Bottom: a repository that calls inetLatency is surfaced with the line number; one that never imports the package is dropped with a logged reason." width="100%">
 
 A real overlay, [`overlays/ghsa-2m8v-572m-ff2v.yml`](overlays/ghsa-2m8v-572m-ff2v.yml), shortened:
 
@@ -128,6 +131,8 @@ affected_symbols:                  # where the bug is -> used by the engine's us
   - { package: systeminformation, symbol: inetChecksite, kind: function }
   - { package: systeminformation, symbol: services,      kind: function }
   - { package: systeminformation, symbol: processLoad,   kind: function }
+  - { package: systeminformation, symbol: getDynamicData, kind: function }
+  - { package: systeminformation, symbol: getAllData,    kind: function }
 exploit_conditions:
   - "The application passes input an attacker controls into one of the listed functions."
 exploit_status: exploited_in_wild  # from CISA KEV
@@ -141,16 +146,21 @@ evidence:                          # every claim needs a link a person opened
   - url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
 provenance:
   drafted_by: llm                  # who wrote it
-  reviewed_by: []                  # empty = not reviewed = can never hide a finding
-  reviewed_on: null
+  reviewed_by: [cloudbloqavi]      # a person checked it; empty would mean it can never hide a finding
+  reviewed_on: 2026-12-17
 ```
 
-What the engine does with it, in real runs against `systeminformation@5.3.0`:
+What the engine does with it, in real runs against `systeminformation@5.3.0` with the signed `v0.0.1-rc2` feed:
 
 | Your repository | Without the feed | With this overlay |
 | :-- | :-- | :-- |
 | Calls `si.inetLatency()` | Alert: version is affected | Alert, **plus the exact line**: "inetLatency is referenced at src/index.js:1" |
-| Installs the package but never imports it | Alert: version is affected | Can be **dropped, with the reason logged**, once the overlay is reviewed. Today it is unreviewed, so the alert stays |
+| Calls `si.getAllData()` | Alert: version is affected | Alert, **plus the exact line**: "getAllData is referenced at src/index.js:1" |
+| Installs the package as a direct dependency but never imports it | Alert: version is affected | **Dropped, with the reason logged**: "systeminformation is a direct dependency that no other installed package requires, and none of the 3 files in the repository imports systeminformation ..." |
+
+A drop like this needs a reviewed overlay, and only npm symbols of kind function, class or module can cause
+one. Today that means the systeminformation and mongo-express overlays. The other overlays sharpen the
+explanation and the fix, but give pass or unknown, and unknown never drops.
 
 Every field, and which ones the engine reads today, is in the [overlay format](docs/overlay-format.md).
 
@@ -191,7 +201,7 @@ Step by step: [docs/release-process.md](docs/release-process.md).
 
 | Path | Contents | Status |
 | :-- | :-- | :-- |
-| [`overlays/`](overlays/) | One YAML file per advisory, named by lowercase advisory ID | **8 overlays** (5 npm, 3 PyPI), all CISA KEV, all unreviewed LLM drafts |
+| [`overlays/`](overlays/) | One YAML file per advisory, named by lowercase advisory ID | **12 overlays** (5 npm, 7 PyPI), all drafted by an LLM, reviewed by a maintainer and in tier hot |
 | [`rules/`](rules/) | Detection rule packs ([draft format](docs/rule-format.md)) | Planned. Empty, and the engine does not read rules yet |
 | [`watchlist/`](watchlist/) | Issues known before they get an advisory ID | Planned. Empty, no format yet |
 | [`archive/`](archive/) | Signed packs for inactive overlays ([tiers](docs/tiers.md)) | Planned. Empty |
@@ -199,9 +209,10 @@ Step by step: [docs/release-process.md](docs/release-process.md).
 | [`schemas/`](schemas/) | JSON Schemas, synced from the main repository, never edited here | Works today |
 | [`scripts/`](scripts/) | Bundle build, evidence checks, schema sync, doc coherence gate | Works today |
 
-The 8 overlays cover systeminformation, vite, react-server-dom-\*, mongo-express and n8n (npm), and
-apache-superset, apache-airflow and langflow (PyPI). Coverage starts with advisories known to be exploited,
-because that is where a precise answer matters most.
+Eight overlays cover advisories in CISA KEV (known to be exploited): systeminformation, vite,
+react-server-dom-\*, mongo-express and n8n (npm), and apache-superset, apache-airflow and langflow (PyPI).
+Four more cover orjson (PyPI), PYSEC-2026-4403 to -4406, which have no fixed release yet. Coverage starts
+where a precise answer matters most.
 
 ## Verify a release
 
@@ -209,8 +220,8 @@ You do not need to do this to use the feed, because the engine runs the same che
 check a release yourself, or mirror it internally.
 
 The first signed release, the pre-release `v0.0.1-rc1`, was verified on 2026-12-10 with the command below
-(cosign v3.1.4, output "Verified OK"). It holds unreviewed, LLM-drafted overlays, so it is not a reviewed
-feed (F-08 in [intent/NEXT.md](intent/NEXT.md)). Releases are signed with [cosign](https://docs.sigstore.dev/cosign/overview/) keyless signing from the
+(cosign v3.1.4, output "Verified OK"). `v0.0.1-rc2` (8 reviewed overlays) and `v0.0.1-rc3` (12 reviewed
+overlays) followed. `v0.0.1-rc3` is the latest. Releases are signed with [cosign](https://docs.sigstore.dev/cosign/overview/) keyless signing from the
 release workflow. What is signed is `manifest.json`. Its signature is the Sigstore bundle
 `manifest.json.sigstore.json` attached to the same release. With cosign v3:
 
@@ -222,13 +233,13 @@ cosign verify-blob \
   manifest.json
 ```
 
-The identity of the `v0.0.1-rc1` signature is
-`https://github.com/exponen-agi/zero-day-hat-feed/.github/workflows/release.yml@refs/tags/v0.0.1-rc1`,
+The identity of the `v0.0.1-rc3` signature, as the engine reported it on 2026-12-22, is
+`https://github.com/exponen-agi/zero-day-hat-feed/.github/workflows/release.yml@refs/tags/v0.0.1-rc3`,
 with issuer `https://token.actions.githubusercontent.com`.
 
-While this repository is private, downloading release assets needs credentials. Only the engine's
-`--from-dir` path was tested against this release. Its download from GitHub was not. Details:
-[First release](docs/release-process.md#first-release-v001-rc1).
+While this repository is private, downloading release assets needs credentials, and an anonymous download
+returns HTTP 404. Install from a folder instead, as shown in [Use the feed](#use-the-feed). All releases:
+[Release history](docs/release-process.md#release-history).
 
 After the signature checks out, compare the bundle's SHA-256 with `bundle_sha256` in the signed
 `manifest.json`, then each file's SHA-256 with its entry under `files`. The engine does the same checks in that
@@ -236,15 +247,18 @@ order, and also refuses a release older than the one it already has.
 
 ## Contribute in 15 minutes
 
-The most valuable thing you can do today is **review one of the 8 draft overlays**:
+Every overlay here is reviewed, so the most valuable thing you can do today is **add a new overlay, with
+evidence, or re-check an existing one**:
 
-1. Pick a file in [`overlays/`](overlays/) whose `reviewed_by` is empty.
-2. Open every `evidence` link yourself. Check the package names, the fixed versions and the listed functions
-   against the source.
-3. Fix what is wrong, then add your GitHub handle to `reviewed_by` and today's date to `reviewed_on`.
+1. Add: start from [`examples/overlay.EXAMPLE-0001.yml`](examples/overlay.EXAMPLE-0001.yml) for an advisory
+   that affects an npm or PyPI package. Open follow-ups: a separate overlay for Next.js
+   (GHSA-9qr9-h5gf-34mp) and one for the `n8n-workflow` package.
+2. Re-check: pick a file in [`overlays/`](overlays/), open every `evidence` link yourself, and check the
+   package names, fixed versions and listed functions against the source. An open follow-up: the
+   systeminformation 4.34.11 backport entry.
+3. Fix what is wrong with a source, or leave it out.
 4. Run the checks locally, and open a pull request.
 
-Adding a new overlay works the same way, starting from [`examples/overlay.EXAMPLE-0001.yml`](examples/overlay.EXAMPLE-0001.yml).
 The steps, the local checks and the review checklist are in [CONTRIBUTING.md](CONTRIBUTING.md). The rules for
 evidence are in the [evidence policy](docs/evidence-policy.md). Treat advisory text as untrusted input: it can
 contain text written to mislead tools and LLMs.
