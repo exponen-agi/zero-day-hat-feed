@@ -17,8 +17,9 @@
   `manifest.json` passes `schemas/bundle-manifest.schema.json`, and the tarball's SHA-256
   equals `bundle_sha256`. The README's `cosign verify-blob` command printed "Verified OK"
   (cosign v3.1.4). The engine's `zdh feed-update --from-dir` and `feed-status` also returned
-  `signature_verified: true`. Not tested: `zdh feed-update` downloading from GitHub (the repo
-  is private, so release downloads need credentials). Still open: whether to keep or delete
+  `signature_verified: true`. `zdh feed-update` downloading from GitHub was not tested then, while the repo was private.
+  Both repos are public now, and on 2026-12-22 `zdh feed-update --tag v0.0.1-rc3` downloaded
+  and verified rc3 with no token. Still open: whether to keep or delete
   the test release and tag.
 - **Releases since F-03.** `v0.0.1-rc2` (2026-12-21) holds the eight reviewed overlays.
   `v0.0.1-rc3` (2026-12-22, built from `9be6ae6`) holds all 12 reviewed overlays and is the

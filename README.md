@@ -72,8 +72,7 @@ Pick your path:
 **Without the feed** the engine still works, but only as a version matcher: it flags every installed affected
 version, like other scanners. The feed is what lets it say more.
 
-Today step 3 covers 12 advisories, all reviewed by one maintainer (see the status note above). Step 5 has a
-caveat while this repository is private, covered in [Use the feed](#use-the-feed).
+Today step 3 covers 12 advisories, all reviewed by one maintainer (see the status note above).
 
 The main repository's own explanation:
 [How the two repositories work together](https://github.com/exponen-agi/zero-day-hat#how-the-two-repositories-work-together).
@@ -90,8 +89,8 @@ node packages/cli/src/cli.ts feed-update --tag v0.0.1-rc3
 Name the tag. Without `--tag`, the engine asks for the latest full release, and every release so far is a
 pre-release.
 
-While this repository is private, an anonymous download returns HTTP 404. In that case, download the three release assets
-with access, then install them from the folder. Air-gapped sites use the same command:
+This repository is public, so the download needs no account or token. Air-gapped sites copy the three release
+assets in and install them from a folder:
 
 ```bash
 node packages/cli/src/cli.ts feed-update --from-dir /path/to/release-assets
@@ -237,9 +236,8 @@ The identity of the `v0.0.1-rc3` signature, as the engine reported it on 2026-12
 `https://github.com/exponen-agi/zero-day-hat-feed/.github/workflows/release.yml@refs/tags/v0.0.1-rc3`,
 with issuer `https://token.actions.githubusercontent.com`.
 
-While this repository is private, downloading release assets needs credentials, and an anonymous download
-returns HTTP 404. Install from a folder instead, as shown in [Use the feed](#use-the-feed). All releases:
-[Release history](docs/release-process.md#release-history).
+On 2026-12-22, `zdh feed-update --tag v0.0.1-rc3` downloaded and verified this release with no GitHub token set.
+All releases: [Release history](docs/release-process.md#release-history).
 
 After the signature checks out, compare the bundle's SHA-256 with `bundle_sha256` in the signed
 `manifest.json`, then each file's SHA-256 with its entry under `files`. The engine does the same checks in that

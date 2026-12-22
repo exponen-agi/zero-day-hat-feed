@@ -17,9 +17,8 @@ the following as security issues:
 ## Reporting
 
 Use GitHub private vulnerability reporting: open the repository's Security tab and choose
-"Report a vulnerability". Do not open a public issue for these. The repository is
-currently private, so whether private reporting is available to you depends on your
-access and the repository settings. Check the repository's Security tab.
+"Report a vulnerability". Do not open a public issue for these. Whether private reporting is turned on is a
+repository setting: check the repository's Security tab.
 
 Please include the file or workflow affected, what you expected and what happened, and
 evidence. Reports will be acknowledged on a best-effort basis. This is a pre-alpha,

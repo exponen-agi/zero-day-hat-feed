@@ -80,9 +80,9 @@ signed it. The engine verified each one.
 - The signature was checked with the README's cosign command, with sigstore-python
   (`sigstore verify github`), and by the engine (`zdh feed-update --from-dir`, then
   `zdh feed-status` printed `signature verified: yes`).
-- The repository is private, so downloading release assets needs GitHub credentials. The
-  engine's download path from GitHub was not tested against this release. Its
-  `--from-dir` path was.
+- The repository was private then, so downloading release assets needed GitHub credentials,
+  and only the engine's `--from-dir` path was tested. Both repositories are public now, and
+  on 2026-12-22 `zdh feed-update --tag v0.0.1-rc3` downloaded and verified rc3 with no token.
 - **It was not a reviewed feed.** Its 8 overlays were LLM drafts that no person had reviewed.
   The engine does not let an unreviewed overlay hide a finding: a drop such an overlay would
   cause is reported as unknown and the finding stays surfaced. See the main repository's
